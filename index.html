@@ -11,7 +11,6 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="LifeOS">
-<link rel="manifest" href="./manifest.json">
 <!-- Icono de app para iOS (180x180). SVG embebido como data URI -->
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23050914'/%3E%3Ctext x='90' y='120' font-size='90' text-anchor='middle' fill='%234cc9f0'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050914'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%234cc9f0'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
@@ -2500,6 +2499,7 @@
     display: block; opacity: .94;
     animation: sceneBgDrift 26s ease-in-out infinite;
   }
+  .scene-bg img:not([src]) { display: none; }
   @keyframes sceneBgDrift {
     0%, 100% { transform: scale(1) translateY(0); }
     50% { transform: scale(1.035) translateY(-6px); }
@@ -6404,7 +6404,7 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
     <!-- ===== ESCENA DEL PERSONAJE (mockup: luna, castillo, círculo mágico) ===== -->
     <div class="scene-hero" data-gamified>
       <div class="scene-bg" aria-hidden="true">
-        <img id="scene-bg-img" src="./assets/character/effects/scene-bg.jpg" alt="" loading="eager" decoding="async" draggable="false">
+        <img id="scene-bg-img" alt="" loading="eager" decoding="async" draggable="false">
         <div class="scene-shade"></div>
         <div class="scene-vignette"></div>
       </div>
@@ -12322,7 +12322,7 @@ const SceneLayers = (function () {
       status: "layer-status-bg", err: "layer-error-bg", remove: "btn-layer-bg-remove",
       mimes: ["image/jpeg", "image/png", "image/webp"], exts: ["jpg", "jpeg", "png", "webp"],
       needsAlpha: false, maxDim: 1600,
-      fallback: "./assets/character/effects/scene-bg.jpg",
+      fallback: null,
     },
   };
   let pendiente = null; // {kind, file} a la espera de "aplicar igualmente"
@@ -12502,7 +12502,11 @@ const SceneLayers = (function () {
   // ---------- aplicación a la escena ----------
   function aplicar(kind) {
     const bgImg = document.getElementById("scene-bg-img");
-    if (bgImg && (kind === "bg" || !kind)) bgImg.src = bg() || CFG.bg.fallback;
+    if (bgImg && (kind === "bg" || !kind)) {
+      const customBg = bg();
+      if (customBg) bgImg.src = customBg;
+      else bgImg.removeAttribute("src");
+    }
     // Personaje/aura: repinta el héroe de la escena, la línea de evolución y
     // el hero del Dashboard con las capas vigentes (todos consultan
     // SceneLayers). Solo tras el arranque: en el init aún no existen
@@ -20767,9 +20771,9 @@ const PanelService = (function () {
         </div>
         ${streak.enabled ? `
         <div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap">
-          <input type="number" id="hb-streak-times" min="1" max="30" value="${streak.times}" style="width:74px;padding:8px;border-radius:8px;background:var(--bg-elev-2);border:1px solid var(--border);color:var(--text)">
+          <input type="number" id="hbd-streak-times" min="1" max="30" value="${streak.times}" style="width:74px;padding:8px;border-radius:8px;background:var(--bg-elev-2);border:1px solid var(--border);color:var(--text)">
           <span style="font-size:.78rem;color:var(--text-dim)">× ${E(t("hb.cfgStreakTimes").toLowerCase())}</span>
-          <select id="hb-streak-period" style="padding:8px;border-radius:8px;background:var(--bg-elev-2);border:1px solid var(--border);color:var(--text)">
+          <select id="hbd-streak-period" style="padding:8px;border-radius:8px;background:var(--bg-elev-2);border:1px solid var(--border);color:var(--text)">
             <option value="day"${streak.period === "day" ? " selected" : ""}>${E(t("hb.perDay"))}</option>
             <option value="week"${streak.period === "week" ? " selected" : ""}>${E(t("hb.perWeek"))}</option>
             <option value="month"${streak.period === "month" ? " selected" : ""}>${E(t("hb.perMonth"))}</option>
@@ -20815,9 +20819,9 @@ const PanelService = (function () {
     body.querySelectorAll("#hb-streak-seg button").forEach(b => b.addEventListener("click", () => {
       update(h.id, { streakCfg: { enabled: b.dataset.v === "1" } }); render();
     }));
-    const timesIn = body.querySelector("#hb-streak-times");
+    const timesIn = body.querySelector("#hbd-streak-times");
     if (timesIn) timesIn.addEventListener("change", () => update(h.id, { streakCfg: { times: Math.max(1, +timesIn.value || 3) } }));
-    const perSel = body.querySelector("#hb-streak-period");
+    const perSel = body.querySelector("#hbd-streak-period");
     if (perSel) perSel.addEventListener("change", () => update(h.id, { streakCfg: { period: perSel.value } }));
     body.querySelectorAll("[data-xp]").forEach(chk => chk.addEventListener("change", () => {
       update(h.id, { xpRewards: { [chk.dataset.xp]: chk.checked } });
@@ -24917,13 +24921,7 @@ if (typeof CharacterController !== "undefined") CharacterController.init();
    Los service workers no se pueden registrar desde URLs blob:.
    ============================================================ */
 (function initPWA() {
-  if (!("serviceWorker" in navigator)) return;
-  const isLocalhost = ["localhost", "127.0.0.1"].includes(location.hostname);
-  if (location.protocol !== "https:" && !isLocalhost) return;
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js", { scope: "./" })
-      .catch(error => console.warn("[LifeOS] Service Worker no disponible:", error));
-  }, { once: true });
+  // Esta copia no incluye manifest.json ni sw.js, así que no se piden.
 })();
 
 /* ---------- MÓDULO 19 · FACHADA DE PRUEBAS (Fase 0) ----------
