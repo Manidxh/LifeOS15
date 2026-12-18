@@ -6361,6 +6361,53 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 
 </style>
 
+
+<style id="lifeos-iphone-goal-form-alignment-fix">
+/* Ajuste de anchura y centrado del formulario de Metas en iPhone */
+@media (max-width: 640px) {
+  #overlay-goal {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: none;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    overflow-x: clip !important;
+  }
+  #overlay-goal.open { display: flex !important; }
+  #overlay-goal > .sheet.gg-form {
+    position: relative !important;
+    inset-inline: auto !important;
+    flex: 0 1 560px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 560px !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+    transform-origin: bottom center !important;
+    overflow-x: clip !important;
+  }
+  #overlay-goal > .sheet.gg-form > *,
+  #overlay-goal .gg-extra-grid,
+  #overlay-goal .gg-extra-grid > .field,
+  #overlay-goal #g-links,
+  #overlay-goal #g-links .gl-row {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #overlay-goal input,
+  #overlay-goal select,
+  #overlay-goal textarea,
+  #overlay-goal button {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+</style>
 </head>
 <body data-page="today">
 <!-- Capas ambient (solo visibles en intensidad cinemática) -->
