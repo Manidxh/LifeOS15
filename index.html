@@ -4715,7 +4715,7 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 
 /* ---------- Formulario de objetivo (pulido visual) ---------- */
 .sheet.gg-form .field { margin-bottom: 11px; }
- .gg-extra-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;align-items:start}.gg-extra-grid .field{min-width:0;margin:0}.gg-extra-grid input,.gg-extra-grid select{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box}.gg-extra-label{font-size:.68rem;color:var(--text-mute);display:block;margin-bottom:5px}.gg-mini-action{border:1px solid var(--border);background:var(--bg-elev-2);color:var(--text-dim);border-radius:9px;padding:9px 11px;font-size:.72rem;min-height:42px;max-width:100%}.gg-category{display:inline-flex;align-items:center;gap:4px}.sheet.gg-form #g-links{background:transparent;border:0;border-radius:0;padding:0;margin:14px 0 4px}.sheet.gg-form #g-links>.pw-k{margin-bottom:5px}.sheet.gg-form #g-links>.pw-hint{margin:0 0 12px}.sheet.gg-form #g-links .gl-row{margin:0 0 12px;min-width:0}.sheet.gg-form #g-links .gl-row label{display:block;font-size:.68rem;color:var(--text-mute);margin-bottom:5px}.sheet.gg-form #g-links .gl-row select{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;min-height:42px}.sheet.gg-form #g-links .gl-chips{margin-top:7px}@media(max-width:480px){.gg-extra-grid{grid-template-columns:minmax(0,1fr)}.gg-extra-grid .field[style*="align-items:end"]{align-items:flex-start!important}}
+ .gg-extra-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;align-items:start}.gg-extra-grid .field{min-width:0;margin:0}.gg-extra-grid input,.gg-extra-grid select{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box}.gg-extra-label{font-size:.68rem;color:var(--text-mute);display:block;margin-bottom:5px}.gg-mini-action{border:1px solid var(--border);background:var(--bg-elev-2);color:var(--text-dim);border-radius:9px;padding:9px 11px;font-size:.72rem;min-height:42px;max-width:100%}.gg-category{display:inline-flex;align-items:center;gap:4px}.sheet.gg-form #g-links{background:transparent;border:0;border-radius:0;padding:0;margin:14px 0 4px}.sheet.gg-form #g-links>.pw-k{margin-bottom:5px}.sheet.gg-form #g-links>.pw-hint{margin:0 0 12px}.sheet.gg-form #g-links .gl-row{margin:0 0 12px;min-width:0}.sheet.gg-form #g-links .gl-row label{display:block;font-size:.68rem;color:var(--text-mute);margin-bottom:5px}.sheet.gg-form #g-links .gl-row select{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;min-height:42px}.sheet.gg-form #g-links .gl-chips{margin-top:7px}@media(max-width:480px){.gg-extra-grid{grid-template-columns:minmax(0,1fr)}.gg-extra-grid .field[style*="align-items:end"]{align-items:flex-start!important}.gg-extra-grid .field{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.gg-extra-label{flex:0 0 auto;margin:0;white-space:nowrap}.gg-extra-grid .field>input,.gg-extra-grid .field>select{flex:1 1 auto;min-width:7rem;width:auto}}
 .sheet.gg-form .gl-box {
   background: var(--bg-elev-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
   padding: 10px 11px; margin-top: 2px;
@@ -7630,10 +7630,10 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
     </div>
     <div class="field field-inline"><label for="g-date" data-i18n="goalform.date">Fecha objetivo (opcional)</label><input id="g-date" class="input-fit" type="date"></div>
     <div class="gg-extra-grid">
-      <div class="field"><label class="gg-extra-label" for="g-start-date">Fecha de inicio</label><input id="g-start-date" class="input-fit" type="date"></div>
-      <div class="field"><label class="gg-extra-label" for="g-reminder">Recordatorio</label><select id="g-reminder" class="input-fit"><option value="">Sin recordatorio</option><option value="1">Diario</option><option value="3">Cada 3 días</option><option value="7">Semanal</option><option value="14">Cada 2 semanas</option><option value="30">Mensual</option></select></div>
-      <div class="field"><label class="gg-extra-label" for="g-category">Categoría</label><select id="g-category" class="input-fit"></select></div>
-      <div class="field" style="display:flex;align-items:end"><button type="button" class="gg-mini-action" id="g-category-manage">＋ Gestionar categorías</button></div>
+      <div class="field"><label class="gg-extra-label" for="g-start-date" data-i18n="goalform.startDate">Fecha de inicio</label><input id="g-start-date" class="input-fit" type="date"></div>
+      <div class="field"><label class="gg-extra-label" for="g-reminder" data-i18n="goalform.reminder">Recordatorio</label><select id="g-reminder" class="input-fit"><option value="" data-i18n="goalform.remindNone">Sin recordatorio</option><option value="1" data-i18n="goalform.remindDaily">Diario</option><option value="3" data-i18n="goalform.remind3d">Cada 3 días</option><option value="7" data-i18n="goalform.remindWeekly">Semanal</option><option value="14" data-i18n="goalform.remind2w">Cada 2 semanas</option><option value="30" data-i18n="goalform.remindMonthly">Mensual</option></select></div>
+      <div class="field"><label class="gg-extra-label" for="g-category" data-i18n="goalform.category">Categoría</label><select id="g-category" class="input-fit"></select></div>
+      <div class="field" style="display:flex;align-items:end"><button type="button" class="gg-mini-action" id="g-category-manage" data-i18n="goalform.manageCats">＋ Gestionar categorías</button></div>
     </div>
     <div class="field field-inline">
       <label for="g-status" data-i18n="goalform.status">Estado</label>
@@ -8810,6 +8810,7 @@ const I18N = {
     "goalform.titleNew":"Nuevo objetivo","goalform.title":"Título","goalform.desc":"Descripción","goalform.type":"Tipo",
     "goalform.outcome":"Resultado","goalform.process":"Proceso","goalform.habitgoal":"Hábito","goalform.priority":"Prioridad",
     "goalform.date":"Fecha objetivo (opcional)","goalform.cancel":"Cancelar","goalform.save":"Guardar",
+    "goalform.titleEdit":"Editar objetivo","goalform.startDate":"Fecha de inicio","goalform.reminder":"Recordatorio","goalform.category":"Categoría","goalform.manageCats":"＋ Gestionar categorías","goalform.remindNone":"Sin recordatorio","goalform.remindDaily":"Diario","goalform.remind3d":"Cada 3 días","goalform.remindWeekly":"Semanal","goalform.remind2w":"Cada 2 semanas","goalform.remindMonthly":"Mensual",
     "habitform.titleNew":"Nuevo hábito","habitform.name":"Nombre","habitform.emoji":"Emoji","habitform.frequency":"Frecuencia",
     "habitform.daily":"Diario","habitform.weekly":"Semanal","habitform.custom":"Días sueltos","habitform.days":"Días",
     "habitform.target":"Objetivo diario","habitform.minimum":"Mínimo para cumplir el día","habitform.color":"Color",
@@ -9066,6 +9067,7 @@ const I18N = {
     "goalform.titleNew":"New goal","goalform.title":"Title","goalform.desc":"Description","goalform.type":"Type",
     "goalform.outcome":"Outcome","goalform.process":"Process","goalform.habitgoal":"Habit","goalform.priority":"Priority",
     "goalform.date":"Target date (optional)","goalform.cancel":"Cancel","goalform.save":"Save",
+    "goalform.titleEdit":"Edit goal","goalform.startDate":"Start date","goalform.reminder":"Reminder","goalform.category":"Category","goalform.manageCats":"＋ Manage categories","goalform.remindNone":"No reminder","goalform.remindDaily":"Daily","goalform.remind3d":"Every 3 days","goalform.remindWeekly":"Weekly","goalform.remind2w":"Every 2 weeks","goalform.remindMonthly":"Monthly",
     "habitform.titleNew":"New habit","habitform.name":"Name","habitform.emoji":"Emoji","habitform.frequency":"Frequency",
     "habitform.daily":"Daily","habitform.weekly":"Weekly","habitform.custom":"Custom days","habitform.days":"Days",
     "habitform.target":"Daily target","habitform.minimum":"Minimum to count the day","habitform.color":"Color",
@@ -19665,9 +19667,11 @@ const GOAL_CATEGORY_DEFAULTS = [
 function goalCategories(){ if(!Array.isArray(state.goalCategories)||!state.goalCategories.length) state.goalCategories=structuredClone(GOAL_CATEGORY_DEFAULTS); return state.goalCategories; }
 function fillGoalCategorySelect(selected){ const el=document.getElementById("g-category"); if(!el)return; el.innerHTML='<option value="">Sin categoría</option>'+goalCategories().map(c=>`<option value="${escapeHtml(c.id)}">${escapeHtml(c.icon||"🎯")} ${escapeHtml(c.name)}</option>`).join(""); el.value=selected||""; }
 function manageGoalCategories(){ const cats=goalCategories(); const action=prompt("Categorías actuales: "+cats.map(c=>c.name).join(", ")+"\nEscribe el nombre de una nueva categoría o el nombre exacto de una existente para renombrarla:"); if(!action)return; const found=cats.find(c=>c.name.toLowerCase()===action.trim().toLowerCase()); if(found){ const next=prompt("Nuevo nombre para «"+found.name+"» (escribe BORRAR para eliminarla):",found.name); if(!next)return; if(next.trim().toUpperCase()==="BORRAR"){ if(found.id==="other"){toast("La categoría Otros no se puede eliminar.");return;} state.goals.forEach(g=>{if(g.categoryId===found.id)g.categoryId="";}); state.goalCategories=cats.filter(c=>c.id!==found.id); } else { found.name=next.trim(); found.icon=prompt("Icono o emoji:",found.icon||"🎯")||found.icon; found.color=prompt("Color hexadecimal:",found.color||"#8b9cff")||found.color; } } else { const icon=prompt("Icono o emoji para «"+action.trim()+"»:","🎯")||"🎯"; const color=prompt("Color hexadecimal:","#8b9cff")||"#8b9cff"; const id="cat_"+uid(); cats.push({id,name:action.trim(),icon,color}); } saveState(); fillGoalCategorySelect(document.getElementById("g-category").value); }
-window.openGoalForm = function(editId) {
+  window.openGoalForm = function(editId) {
   editingId = editId || null;
   const g = editId ? state.goals.find(x => x.id === editId) : null;
+  const gfTitle = document.getElementById("goal-form-title");
+  if (gfTitle) gfTitle.textContent = g ? t("goalform.titleEdit") : t("goalform.titleNew");
   document.getElementById("g-title").value = g ? g.title : "";
   document.getElementById("g-desc").value = g ? (g.desc || "") : "";
   document.getElementById("g-date").value = g && g.date ? g.date : "";
