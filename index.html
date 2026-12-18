@@ -6362,85 +6362,31 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 </style>
 
 
-<style id="lifeos-iphone-goal-form-alignment-fix">
-/* Ajuste de anchura y centrado del formulario de Metas en iPhone */
-@media (max-width: 640px) {
-  #overlay-goal {
-    position: fixed !important;
-    inset: 0 !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    display: none;
-    align-items: flex-end !important;
-    justify-content: center !important;
-    overflow-x: clip !important;
-  }
-  #overlay-goal.open { display: flex !important; }
-  #overlay-goal > .sheet.gg-form {
-    position: relative !important;
-    inset-inline: auto !important;
-    flex: 0 1 560px !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 560px !important;
-    margin: 0 auto !important;
-    box-sizing: border-box !important;
-    transform-origin: bottom center !important;
-    overflow-x: clip !important;
-  }
-  #overlay-goal > .sheet.gg-form > *,
-  #overlay-goal .gg-extra-grid,
-  #overlay-goal .gg-extra-grid > .field,
-  #overlay-goal #g-links,
-  #overlay-goal #g-links .gl-row {
-    min-width: 0 !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-  }
-  #overlay-goal input,
-  #overlay-goal select,
-  #overlay-goal textarea,
-  #overlay-goal button {
-    max-width: 100%;
-    min-width: 0;
-    box-sizing: border-box;
-  }
-  /* Los campos de fecha nativos de iOS tienen un ancho intrínseco grande.
-     En móvil deben ocupar solo el ancho interior disponible del formulario. */
-  #overlay-goal > .sheet.gg-form {
-    width: calc(100% - 24px) !important;
-    max-width: 560px !important;
-    padding-left: 16px !important;
-    padding-right: 16px !important;
-  }
-  #overlay-goal .gg-date-field {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 5px !important;
-    min-width: 0 !important;
-    width: 100% !important;
-  }
-  #overlay-goal .gg-date-field > label {
-    white-space: normal !important;
-    min-width: 0 !important;
-  }
-  #overlay-goal .gg-date-field > input[type="date"],
-  #overlay-goal #g-start-date {
-    display: block !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    field-sizing: fixed !important;
-    -webkit-appearance: none;
-    appearance: none;
-  }
-  #overlay-goal .gg-extra-grid,
-  #overlay-goal .gg-extra-grid > .field {
-    width: 100% !important;
-    min-width: 0 !important;
-  }
+<style id="lifeos-goal-form-iphone-fix">
+/* Ajuste iPhone: el formulario de metas nunca debe exceder el ancho visible. */
+#overlay-goal { width:100%; max-width:100vw; overflow-x:hidden; }
+#overlay-goal > .sheet.gg-form {
+  width:100%; max-width:560px; min-width:0; box-sizing:border-box;
+  padding-left:16px; padding-right:16px; overflow-x:hidden;
+}
+#overlay-goal .gg-form,
+#overlay-goal .gg-form *,
+#overlay-goal .gg-extra-grid,
+#overlay-goal .gg-extra-grid > .field { min-width:0; max-width:100%; }
+#overlay-goal input[type="date"],
+#overlay-goal select,
+#overlay-goal textarea,
+#overlay-goal input:not([type="range"]) {
+  width:100%; min-width:0; max-width:100%; box-sizing:border-box;
+}
+@media (max-width: 600px) {
+  #overlay-goal > .sheet.gg-form { width:100%; max-width:100%; padding-left:14px; padding-right:14px; }
+  #overlay-goal .field-inline { display:flex; flex-direction:column; align-items:stretch; gap:5px; width:100%; }
+  #overlay-goal .field-inline > label { width:100%; }
+  #overlay-goal .field-inline > input[type="date"],
+  #overlay-goal .field-inline > select { flex:1 1 auto; width:100%; min-width:0; }
+  #overlay-goal .gg-extra-grid { grid-template-columns:minmax(0,1fr); width:100%; }
+  #overlay-goal .gg-extra-grid .field { width:100%; }
 }
 </style>
 </head>
@@ -7696,7 +7642,7 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
         <button data-v="3" class="active">3</button><button data-v="4">4</button><button data-v="5">5</button>
       </div>
     </div>
-    <div class="field field-inline gg-date-field"><label for="g-date" data-i18n="goalform.date">Fecha objetivo (opcional)</label><input id="g-date" class="input-fit" type="date"></div>
+    <div class="field field-inline"><label for="g-date" data-i18n="goalform.date">Fecha objetivo (opcional)</label><input id="g-date" class="input-fit" type="date"></div>
     <div class="gg-extra-grid">
       <div class="field"><label class="gg-extra-label" for="g-start-date">Fecha de inicio</label><input id="g-start-date" class="input-fit" type="date"></div>
       <div class="field"><label class="gg-extra-label" for="g-reminder">Recordatorio</label><select id="g-reminder" class="input-fit"><option value="">Sin recordatorio</option><option value="1">Diario</option><option value="3">Cada 3 días</option><option value="7">Semanal</option><option value="14">Cada 2 semanas</option><option value="30">Mensual</option></select></div>
