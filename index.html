@@ -6404,7 +6404,42 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
   #overlay-goal textarea,
   #overlay-goal button {
     max-width: 100%;
+    min-width: 0;
     box-sizing: border-box;
+  }
+  /* Los campos de fecha nativos de iOS tienen un ancho intrínseco grande.
+     En móvil deben ocupar solo el ancho interior disponible del formulario. */
+  #overlay-goal > .sheet.gg-form {
+    width: calc(100% - 24px) !important;
+    max-width: 560px !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  #overlay-goal .gg-date-field {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 5px !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  #overlay-goal .gg-date-field > label {
+    white-space: normal !important;
+    min-width: 0 !important;
+  }
+  #overlay-goal .gg-date-field > input[type="date"],
+  #overlay-goal #g-start-date {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    field-sizing: fixed !important;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  #overlay-goal .gg-extra-grid,
+  #overlay-goal .gg-extra-grid > .field {
+    width: 100% !important;
+    min-width: 0 !important;
   }
 }
 </style>
@@ -7661,7 +7696,7 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
         <button data-v="3" class="active">3</button><button data-v="4">4</button><button data-v="5">5</button>
       </div>
     </div>
-    <div class="field field-inline"><label for="g-date" data-i18n="goalform.date">Fecha objetivo (opcional)</label><input id="g-date" class="input-fit" type="date"></div>
+    <div class="field field-inline gg-date-field"><label for="g-date" data-i18n="goalform.date">Fecha objetivo (opcional)</label><input id="g-date" class="input-fit" type="date"></div>
     <div class="gg-extra-grid">
       <div class="field"><label class="gg-extra-label" for="g-start-date">Fecha de inicio</label><input id="g-start-date" class="input-fit" type="date"></div>
       <div class="field"><label class="gg-extra-label" for="g-reminder">Recordatorio</label><select id="g-reminder" class="input-fit"><option value="">Sin recordatorio</option><option value="1">Diario</option><option value="3">Cada 3 días</option><option value="7">Semanal</option><option value="14">Cada 2 semanas</option><option value="30">Mensual</option></select></div>
