@@ -4745,6 +4745,172 @@ button.tk-stat, .tk-stat {
   .tkd-kpis { grid-template-columns: repeat(2, 1fr); }
 }
 
+/* ============================================================
+   METAS v19 · núcleo visual — dashboard compacto, hitos,
+   detalle por pestañas, filtros y listas (lenguaje Hobbies).
+   ============================================================ */
+/* ---- hero: acciones ---- */
+.gm-hero-acts { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+/* ---- bloques del dashboard de metas ---- */
+.gm-block { margin: 12px 0 2px; }
+.gm-block-h {
+  font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--text-mute); margin-bottom: 7px;
+  display: flex; align-items: center; gap: 6px;
+}
+.gm-block-h::after { content: ""; flex: 1; height: 1px; background: var(--border); opacity: .6; }
+.gm-pin-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scroll-snap-type: x mandatory; }
+.gm-pin {
+  flex: none; width: 150px; scroll-snap-align: start; cursor: pointer; text-align: left;
+  background: var(--bg-elev); border: 1px solid var(--border); border-left: 3px solid var(--gmc, var(--accent));
+  border-radius: var(--radius); padding: 9px 10px;
+  display: flex; flex-direction: column; gap: 5px;
+  transition: border-color .13s, transform .12s;
+}
+.gm-pin:hover { border-color: color-mix(in srgb, var(--border) 55%, var(--gmc, var(--accent))); transform: translateY(-1px); }
+.gm-pin-t { font-size: .8rem; font-weight: 700; line-height: 1.25; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.gm-pin-bar { height: 5px; border-radius: 99px; background: var(--bg-elev-2); overflow: hidden; }
+.gm-pin-bar > span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--gg-gold-2), var(--gg-gold)); }
+.gm-pin-m { font-size: .64rem; color: var(--text-mute); font-weight: 600; }
+/* hitos próximos + actividad reciente */
+.gm-msrow, .gm-actrow {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  background: transparent; border: 0; border-radius: 10px; cursor: pointer;
+  padding: 6px 8px; text-align: left; color: var(--text);
+  transition: background .12s;
+}
+.gm-msrow:hover, .gm-actrow:hover { background: var(--bg-elev-2); }
+.gm-ms-ic, .gm-act-ic { flex: none; font-size: .9rem; }
+.gm-ms-t, .gm-act-t { flex: none; font-size: .8rem; font-weight: 700; max-width: 46%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gm-msrow .hint, .gm-actrow .hint { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* línea de siguiente paso en tarjetas y detalle */
+.gm-nextline {
+  font-size: .72rem; color: var(--text-dim); margin-top: 6px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.gm-nextline.big { font-size: .8rem; background: var(--bg-elev-2); border-radius: 10px; padding: 7px 10px; margin: 8px 0 0; }
+.gm-nextline b { color: var(--text); }
+/* ---- filtros avanzados de metas (patrón tk-adv) ---- */
+.gm-adv {
+  display: none; background: var(--bg-elev); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 12px 13px; margin-bottom: 12px;
+  animation: tkIn .2s ease;
+}
+.gm-adv.open { display: block; }
+.gm-adv .row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.gm-adv .rl { font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--text-mute); }
+.gm-adv .prios { display: flex; gap: 5px; flex-wrap: wrap; }
+.gm-adv .foot { display: flex; justify-content: flex-end; }
+.gm-tool-spacer { flex: 1; }
+/* ---- lista compacta ---- */
+.gm-listrows { display: flex; flex-direction: column; gap: 6px; }
+.gm-lrow {
+  display: flex; align-items: center; gap: 8px; cursor: pointer;
+  background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 8px 11px; transition: border-color .13s;
+}
+.gm-lrow:hover { border-color: color-mix(in srgb, var(--border) 55%, var(--gg-gold)); }
+.gm-lrow.done { opacity: .55; }
+.gm-lring {
+  flex: none; width: 44px; height: 26px; border-radius: 8px; position: relative;
+  background: var(--bg-elev-2); font-size: .62rem; font-weight: 800; color: var(--text-dim);
+  display: inline-flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.gm-lring::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--p, 0) * 1%);
+  background: linear-gradient(90deg, rgba(245,196,81,.28), rgba(245,196,81,.45));
+}
+.gm-lring span, .gm-lring { position: relative; }
+.gm-lt { flex: 1; min-width: 0; font-size: .84rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gm-gicon { flex: none; }
+/* ---- detalle: cabecera y pestañas ---- */
+.gm-chips { display: flex; gap: 5px; flex-wrap: wrap; margin: 2px 0 8px; }
+.gm-desc { font-size: .82rem; color: var(--text-dim); line-height: 1.45; margin: 0 0 8px; }
+.gm-purpose {
+  font-size: .78rem; color: var(--text-dim); line-height: 1.4;
+  background: rgba(245,196,81,.08); border: 1px solid rgba(245,196,81,.18);
+  border-radius: 10px; padding: 8px 11px; margin-bottom: 8px;
+}
+/* progreso del modo cuantificable en el resumen */
+.ggd-prog .pct { font-size: 1.2rem; font-weight: 800; }
+/* ---- hitos (detalle) ---- */
+.gm-ms-progress { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.gm-ms-progress .gg-bar { flex: 1; }
+.gm-msrow2 {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--bg-elev-2); border-radius: 10px; padding: 8px 10px; margin-bottom: 6px;
+}
+.gm-msrow2 .tk-checkbtn { width: 24px; height: 24px; margin-top: 0; border-radius: 9px; font-size: .7rem; }
+.gm-msgrow { flex: 1; min-width: 0; }
+.gm-mstitle { font-size: .84rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gm-msrow2.done .gm-mstitle { text-decoration: line-through; opacity: .55; }
+.gm-msmeta { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 3px; }
+.gm-ms-edit {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  background: var(--bg-elev); border: 1px solid var(--gg-gold-line, rgba(245,196,81,.35));
+  border-radius: 10px; padding: 7px 9px; margin-bottom: 6px;
+}
+.gm-ms-edit input { background: var(--bg-elev-2); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: .8rem; padding: 6px 8px; }
+.gm-ms-edit .gm-ms-t { flex: 1; min-width: 120px; }
+.gm-ms-edit .gm-ms-d, .gm-ms-edit input[type="date"] { width: auto; }
+.gm-ms-edit .gm-ms-w { width: 54px; }
+/* editor de hitos del formulario */
+#t-subtasks + * .gm-ms-edit, .gm-ms-edit { margin-bottom: 6px; }
+/* ---- pestañas de contenido: cabeceras y filas ---- */
+.gm-tabhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+.gm-tabhead-acts { display: flex; gap: 6px; }
+.gm-sec-h {
+  font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em;
+  color: var(--text-mute); margin: 14px 2px 7px;
+}
+.gm-tkrow {
+  display: flex; align-items: center; gap: 7px;
+  background: var(--bg-elev-2); border-radius: 10px; padding: 7px 10px; margin-bottom: 6px;
+}
+.gm-tkrow.done { opacity: .6; }
+.gm-tkrow .tk-checkbtn { width: 22px; height: 22px; margin-top: 0; border-radius: 8px; font-size: .64rem; }
+.gm-tkt {
+  flex: 1; min-width: 0; font-size: .82rem; font-weight: 600; cursor: pointer;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.gm-tkt:hover { color: var(--gg-gold); }
+.gm-linkform { display: flex; gap: 6px; align-items: center; margin: 8px 0; }
+.gm-linkform select { flex: 1; min-width: 0; }
+.gm-rvform { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+.gm-rvform textarea {
+  background: var(--bg-elev-2); border: 1px solid var(--border); border-radius: 10px;
+  color: var(--text); font-size: .82rem; padding: 8px 10px; resize: vertical;
+}
+/* ---- formulario ---- */
+.gm-typebox {
+  background: var(--bg-elev-2); border: 1px dashed var(--border);
+  border-radius: 10px; padding: 10px; margin-bottom: 11px;
+}
+.gm-vals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.gm-cat-row { display: flex; gap: 6px; align-items: center; }
+.gm-cat-row select { flex: 1; min-width: 0; }
+.gm-chk {
+  display: flex; align-items: center; gap: 7px; cursor: pointer;
+  font-size: .8rem; font-weight: 600; padding: 5px 0;
+}
+.gm-chk input { width: 16px; height: 16px; accent-color: var(--gg-gold); }
+/* ---- móvil ---- */
+@media (max-width: 640px) {
+  .gm-vals { grid-template-columns: 1fr; }
+  .gm-pin { width: 136px; }
+  .gm-ms-t, .gm-act-t { max-width: 52%; }
+  .gm-lrow { flex-wrap: wrap; }
+  .gm-hero-acts .gg-new { padding: 9px 12px; }
+  .gm-ms-edit .gm-ms-t { min-width: 100px; }
+  .tkd-tabs { gap: 1px; }
+  .tkd-tabs button { font-size: .64rem; padding: 6px 2px; }
+}
+@media (max-width: 380px) {
+  .gm-pin { width: 124px; }
+  .gm-tkt { font-size: .78rem; }
+}
+
+/* ---------- Formulario (pulido) ---------- */
 /* ---------- Formulario (pulido) ---------- */
 .sheet.tk-form .field { margin-bottom: 11px; }
 .sheet.tk-form .chips button.active {
@@ -8109,6 +8275,10 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
         <button data-v="5">5</button>
       </div>
     </div>
+    <div class="field" id="qa-goal-wrap" style="display:none">
+      <label for="qa-goal" data-i18n="goalform.linkGoal">Vincular a meta</label>
+      <select id="qa-goal"><option value="" data-i18n="taskform.noGoal">Sin meta</option></select>
+    </div>
     <div class="field" id="qa-amount-wrap" style="display:none">
       <div class="field-inline">
         <label for="qa-amount" data-i18n="finance.amount">Importe</label>
@@ -8147,71 +8317,149 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
     </div>
     <div class="field">
       <div class="fk-label"><label for="g-title" data-i18n="goalform.title">Título</label><span class="fk-req">*</span></div>
-      <input id="g-title" type="text" data-i18n-ph="goalform.title" placeholder="Título" aria-label="Título">
+      <input id="g-title" type="text" data-i18n-ph="goalform.title" placeholder="Ej. Aprender inglés B2" aria-label="Título">
     </div>
     <div class="field"><textarea id="g-desc" rows="2" data-i18n-ph="goalform.desc" placeholder="Descripción" aria-label="Descripción"></textarea></div>
-    <div class="field">
-      <div class="seg" id="g-type" role="group" data-i18n-aria="goalform.type" aria-label="Tipo">
-        <button data-v="outcome" class="active" data-i18n="goalform.outcome">Resultado</button>
-        <button data-v="process" data-i18n="goalform.process">Proceso</button>
-        <button data-v="habit_goal" data-i18n="goalform.habitgoal">Hábito</button>
+    <div class="tk-daterow">
+      <div class="field">
+        <label for="g-category" data-i18n="goalform.category">Categoría</label>
+        <div class="gm-cat-row">
+          <select id="g-category" class="input-fit"></select>
+          <button type="button" class="tk-toolbtn" id="g-category-manage" title="Gestionar categorías">🗂</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="g-date" data-i18n="goalform.date">Fecha objetivo (opcional)</label>
+        <input id="g-date" type="date">
       </div>
     </div>
     <div class="field">
-      <div class="chips" id="g-prio" role="group" data-i18n-aria="goalform.priority" aria-label="Prioridad">
-        <button data-v="1">🔥 1</button><button data-v="2">2</button>
-        <button data-v="3" class="active">3</button><button data-v="4">4</button><button data-v="5">5</button>
+      <div class="fk-label"><label data-i18n="goals2.type">Tipo de meta</label></div>
+      <div class="chips chips-wrap" id="g-type" role="group" aria-label="Tipo">
+        <button type="button" data-v="outcome">🎯 <span data-i18n="gm2.t.outcome">Resultado</span></button>
+        <button type="button" data-v="quantified">📈 <span data-i18n="gm2.t.quantified">Cuantificable</span></button>
+        <button type="button" data-v="milestones">🚩 <span data-i18n="gm2.t.milestones">Por hitos</span></button>
+        <button type="button" data-v="continuous">♾ <span data-i18n="gm2.t.continuous">Continua</span></button>
+        <button type="button" data-v="habit_goal">🌱 <span data-i18n="gm2.t.habit">Hábitos</span></button>
       </div>
     </div>
-    <div class="field field-inline"><label for="g-date" data-i18n="goalform.date">Fecha objetivo (opcional)</label><input id="g-date" class="input-fit" type="date"></div>
-    <div class="gg-extra-grid">
-      <div class="field"><label class="gg-extra-label" for="g-start-date" data-i18n="goalform.startDate">Fecha de inicio</label><input id="g-start-date" class="input-fit" type="date"></div>
-      <div class="field"><label class="gg-extra-label" for="g-reminder" data-i18n="goalform.reminder">Recordatorio</label><select id="g-reminder" class="input-fit"><option value="" data-i18n="goalform.remindNone">Sin recordatorio</option><option value="1" data-i18n="goalform.remindDaily">Diario</option><option value="3" data-i18n="goalform.remind3d">Cada 3 días</option><option value="7" data-i18n="goalform.remindWeekly">Semanal</option><option value="14" data-i18n="goalform.remind2w">Cada 2 semanas</option><option value="30" data-i18n="goalform.remindMonthly">Mensual</option></select></div>
-      <div class="field"><label class="gg-extra-label" for="g-category" data-i18n="goalform.category">Categoría</label><select id="g-category" class="input-fit"></select></div>
-      <div class="field" style="display:flex;align-items:end"><button type="button" class="gg-mini-action" id="g-category-manage" data-i18n="goalform.manageCats">＋ Gestionar categorías</button></div>
-    </div>
-    <div class="field field-inline">
-      <label for="g-status" data-i18n="goalform.status">Estado</label>
-      <select id="g-status" class="input-fit">
-        <option value="active" data-i18n="goalform.statusActive">Activo</option>
-        <option value="completed" data-i18n="goalform.statusCompleted">Completado</option>
-        <option value="archived" data-i18n="goalform.statusArchived">Archivado</option>
-      </select>
-    </div>
-    <!-- Progreso: automático por vínculos o manual -->
-    <div class="field field-inline">
-      <label for="g-progress-mode" data-i18n="goalform.progressMode">Progreso</label>
-      <select id="g-progress-mode" class="input-fit">
-        <option value="auto" data-i18n="goalform.progressAuto">Automático</option>
-        <option value="manual" data-i18n="goalform.progressManual">Manual</option>
-        <option value="hybrid">Híbrido</option>
-      </select>
-    </div>
-    <div class="field" id="g-progress-manual-wrap" style="display:none">
-      <div class="field-inline">
-        <input id="g-progress-manual" class="input-fit" type="range" min="0" max="100" step="5" value="0" aria-label="%">
-        <output id="g-progress-out" for="g-progress-manual">0%</output>
+    <details class="fk-advanced" id="g-advanced">
+      <summary>⚙️ <span data-i18n="gm2.f.more">Más opciones</span></summary>
+      <div class="fk-adv-body">
+        <div class="field">
+          <label for="g-purpose" data-i18n="gm2.f.purpose">¿Por qué es importante para ti?</label>
+          <textarea id="g-purpose" rows="2" data-i18n-ph="gm2.f.purposePh" placeholder="Tu motivación real…"></textarea>
+        </div>
+        <div class="field">
+          <div class="fk-label"><label data-i18n="goals2.prio">Prioridad</label></div>
+          <div class="chips" id="g-prio" role="group" aria-label="Prioridad">
+            <button type="button" data-v="1" title="Muy alta">🔥 1</button><button type="button" data-v="2" title="Alta">🔺 2</button>
+            <button type="button" data-v="3" class="active" title="Media">● 3</button><button type="button" data-v="4" title="Baja">🔻 4</button>
+            <button type="button" data-v="5" title="Sin prioridad">· 5</button>
+          </div>
+        </div>
+        <div class="field field-inline">
+          <label for="g-icon" data-i18n="gm2.f.icon">Icono</label>
+          <input id="g-icon" class="input-fit" type="text" maxlength="4" placeholder="🎯" data-i18n-ph="gm2.f.iconPh">
+        </div>
+        <div class="field field-inline">
+          <label for="g-status" data-i18n="goalform.status">Estado</label>
+          <select id="g-status" class="input-fit">
+            <option value="unstarted" data-i18n="gm2.s.unstarted">Sin empezar</option>
+            <option value="active" data-i18n="gm2.s.active">Activa</option>
+            <option value="paused" data-i18n="gm2.s.paused">En pausa</option>
+            <option value="completed" data-i18n="gm2.s.completed">Completada</option>
+            <option value="cancelled" data-i18n="gm2.s.cancelled">Cancelada</option>
+            <option value="archived" data-i18n="gm2.s.archived">Archivada</option>
+          </select>
+        </div>
+        <!-- campos por tipo -->
+        <div id="g-quant-box" class="gm-typebox" hidden>
+          <div class="gm-vals">
+            <div class="field"><label for="g-initial" data-i18n="gm2.f.initial">Valor inicial</label><input id="g-initial" type="number" step="any" inputmode="decimal"></div>
+            <div class="field"><label for="g-targetv" data-i18n="gm2.f.targetV">Valor objetivo</label><input id="g-targetv" type="number" step="any" inputmode="decimal"></div>
+            <div class="field"><label for="g-currentv" data-i18n="gm2.f.currentV">Valor actual</label><input id="g-currentv" type="number" step="any" inputmode="decimal"></div>
+          </div>
+          <div class="field field-inline">
+            <label for="g-unit" data-i18n="gm2.f.unit">Unidad</label>
+            <input id="g-unit" type="text" placeholder="€, h, libros, km…" data-i18n-ph="gm2.f.unitPh">
+          </div>
+        </div>
+        <div id="g-outcome-box" class="gm-typebox" hidden>
+          <div class="field">
+            <label for="g-criteria" data-i18n="gm2.f.criteria">Criterios para considerarla completada</label>
+            <textarea id="g-criteria" rows="2" data-i18n-ph="gm2.f.criteriaPh" placeholder="¿Qué tiene que haber pasado para darla por hecha?"></textarea>
+          </div>
+        </div>
+        <div id="g-ms-box" class="gm-typebox" hidden>
+          <div class="fk-label"><label data-i18n="gm2.f.milestones">Hitos</label><span class="fk-opt">opcional</span></div>
+          <div id="g-milestones"></div>
+          <button type="button" class="btn ghost" id="g-add-ms" style="margin-top:6px">＋ <span data-i18n="gm2.f.addMs">Añadir hito</span></button>
+        </div>
+        <div class="field field-inline">
+          <label for="g-progress-mode" data-i18n="gm2.f.progressMode">Modo de progreso</label>
+          <select id="g-progress-mode" class="input-fit">
+            <option value="auto" data-i18n="gm2.m.auto">Automático (vínculos)</option>
+            <option value="manual" data-i18n="gm2.m.manual">Manual</option>
+            <option value="quantified" data-i18n="gm2.m.quantified">Por valor</option>
+            <option value="milestones" data-i18n="gm2.m.milestones">Por hitos</option>
+            <option value="tasks" data-i18n="gm2.m.tasks">Por tareas</option>
+            <option value="hybrid" data-i18n="gm2.m.hybrid">Híbrido</option>
+          </select>
+        </div>
+        <div class="field" id="g-progress-manual-wrap" style="display:none">
+          <div class="field-inline">
+            <input id="g-progress-manual" type="range" min="0" max="100" step="5" value="0" aria-label="%">
+            <output id="g-progress-out" for="g-progress-manual">0%</output>
+          </div>
+        </div>
+        <div class="field">
+          <div class="fk-label"><label data-i18n="gm2.f.hobbies">Hobbies relacionados</label></div>
+          <div class="chips chips-wrap" id="g-hobbies"></div>
+        </div>
+        <div class="field">
+          <label for="g-tags" data-i18n="gm2.f.tags">Etiquetas</label>
+          <input id="g-tags" type="text" placeholder="separadas por coma" data-i18n-ph="gm2.f.tagsPh" list="g-tags-dl">
+          <datalist id="g-tags-dl"></datalist>
+        </div>
+        <div class="tk-daterow">
+          <div class="field field-inline"><label for="g-start-date" data-i18n="goalform.startDate">Fecha de inicio</label><input id="g-start-date" type="date"></div>
+          <div class="field field-inline"><label for="g-reminder" data-i18n="goalform.reminder">Recordatorio</label>
+            <select id="g-reminder" class="input-fit">
+              <option value="" data-i18n="goalform.remindNone">Sin recordatorio</option>
+              <option value="1" data-i18n="goalform.remindDaily">Diario</option>
+              <option value="3" data-i18n="goalform.remind3d">Cada 3 días</option>
+              <option value="7" data-i18n="goalform.remindWeekly">Semanal</option>
+              <option value="14" data-i18n="goalform.remind2w">Cada 2 semanas</option>
+              <option value="30" data-i18n="goalform.remindMonthly">Mensual</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label class="gm-chk"><input type="checkbox" id="g-pin"> ⭐ <span data-i18n="gm2.f.pin">Prioritaria (fijada arriba)</span></label>
+          <label class="gm-chk"><input type="checkbox" id="g-focus"> 🎯 <span data-i18n="gm2.f.focus">En enfoque actual</span></label>
+        </div>
+        <div class="gl-box" id="g-links">
+          <div class="pw-k" data-i18n="goalform.related">Relacionados</div>
+          <p class="pw-hint" id="g-links-hint">Vincula tareas, hábitos y sesiones para seguir el progreso conjunto.</p>
+          <div class="gl-row field">
+            <label for="g-pick-task" data-i18n="goalform.tasks">Tareas</label>
+            <select id="g-pick-task" class="input-fit"></select>
+            <div class="gl-chips" id="g-chips-task"></div>
+          </div>
+          <div class="gl-row field">
+            <label for="g-pick-habit" data-i18n="goalform.habits">Hábitos</label>
+            <select id="g-pick-habit" class="input-fit"></select>
+            <div class="gl-chips" id="g-chips-habit"></div>
+          </div>
+          <div class="gl-row field">
+            <label for="g-pick-session" data-i18n="goalform.sessions">Sesiones</label>
+            <select id="g-pick-session" class="input-fit"></select>
+            <div class="gl-chips" id="g-chips-session"></div>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="gl-box" id="g-links">
-      <div class="pw-k" data-i18n="goalform.related">Relacionados</div>
-      <p class="pw-hint" id="g-links-hint">Opcional: vincula tareas, hábitos y sesiones para seguir el progreso conjunto.</p>
-      <div class="gl-row field">
-        <label for="g-pick-task" data-i18n="goalform.tasks">Tareas</label>
-        <select id="g-pick-task" class="input-fit"></select>
-        <div class="gl-chips" id="g-chips-task"></div>
-      </div>
-      <div class="gl-row field">
-        <label for="g-pick-habit" data-i18n="goalform.habits">Hábitos</label>
-        <select id="g-pick-habit" class="input-fit"></select>
-        <div class="gl-chips" id="g-chips-habit"></div>
-      </div>
-      <div class="gl-row field">
-        <label for="g-pick-session" data-i18n="goalform.sessions">Sesiones</label>
-        <select id="g-pick-session" class="input-fit"></select>
-        <div class="gl-chips" id="g-chips-session"></div>
-      </div>
-    </div>
+    </details>
     <div class="sheet-foot">
       <button class="btn ghost" data-close data-i18n="goalform.cancel">Cancelar</button>
       <button class="btn full" id="g-save" data-i18n="goalform.save">Guardar</button>
@@ -11090,7 +11338,7 @@ function renderQuote() {
    las constantes (TDZ) deben estar inicializadas cuando loadState llame a
    migrateState, o el catch de loadState devolvería un estado vacío.
    ============================================================ */
-const SCHEMA_VERSION = 17; // v17 = TAREAS v18 (campos + categorías + temporizador); v16 = HÁBITOS v17
+const SCHEMA_VERSION = 18; // v18 = METAS v19 (tipos, hitos, progreso, revisiones); v17 = TAREAS v18
 const MIGRATIONS = {
   16: (s) => {
     // v16 · HÁBITOS v17: sistema completo (tipos, programación, registros, hitos, categorías).
@@ -11394,6 +11642,47 @@ const MIGRATIONS = {
     }
     if (s.task_timer === undefined) s.task_timer = null; // temporizador persistente {taskId, startTs, accMs, paused}
   },
+  // v18 (METAS v19): sistema completo de metas. Aditiva e idempotente:
+  // rellena campos ausentes, normaliza tipos/estados legacy y nunca borra.
+  18: (s) => {
+    (s.goals || []).forEach(g => {
+      // tipo: legacy "process" → "continuous"; el resto se conserva
+      if (g.type === "process") g.type = "continuous";
+      if (!["outcome", "quantified", "milestones", "continuous", "habit_goal"].includes(g.type)) g.type = "outcome";
+      if (!g.status) g.status = "active";
+      if (g.purpose === undefined) g.purpose = "";          // motivo
+      if (g.icon === undefined) g.icon = "";                 // icono opcional
+      if (g.unit === undefined) g.unit = "";                 // unidad cuantificable
+      if (g.initialValue === undefined) g.initialValue = null;
+      if (g.currentValue === undefined) g.currentValue = null;
+      if (g.targetValue === undefined) g.targetValue = null;
+      if (g.resultCriteria === undefined) g.resultCriteria = ""; // criterios de resultado
+      if (!Array.isArray(g.milestones)) g.milestones = [];  // {id,title,desc,date,weight,done,doneAt,note,taskIds}
+      if (!Array.isArray(g.trackedTaskIds)) g.trackedTaskIds = []; // tareas incluidas en el progreso
+      if (!Array.isArray(g.hobbyIds)) g.hobbyIds = [];      // hobbies relacionados
+      if (!Array.isArray(g.tags)) g.tags = [];
+      if (g.isPinned === undefined) g.isPinned = false;      // prioritaria
+      if (g.focus === undefined) g.focus = false;             // enfoque actual
+      if (!Array.isArray(g.reviews)) g.reviews = [];        // revisiones periódicas
+      if (!Array.isArray(g.history)) g.history = [];        // historial de avances
+      if (g.startedAt === undefined) g.startedAt = null;
+      if (g.completedAt === undefined) g.completedAt = g.status === "completed" ? (g.updatedAt || g.createdAt || null) : null;
+      if (g.cancelledAt === undefined) g.cancelledAt = null;
+      if (g.progressMode === undefined) g.progressMode = "auto";
+    });
+    // categorías de metas: sembrado si faltan (autocontenido: no puede leer
+    // GOAL_CATEGORY_DEFAULTS, que aún no se ha evaluado en la cadena de carga)
+    if (!Array.isArray(s.goalCategories) || !s.goalCategories.length) {
+      s.goalCategories = [
+        { id: "personal", name: "Personal",       icon: "🌱", color: "#8b9cff" },
+        { id: "career",   name: "Carrera",        icon: "🚀", color: "#60a5fa" },
+        { id: "health",   name: "Salud",          icon: "💪", color: "#34d399" },
+        { id: "finance",  name: "Finanzas",       icon: "💰", color: "#fbbf24" },
+        { id: "learning", name: "Aprendizaje",    icon: "📚", color: "#c084fc" },
+        { id: "other",    name: "Otros",          icon: "🎯", color: "#94a3b8" },
+      ];
+    }
+  },
 };
 const PW_CATS = [
   ["personal", "Personal", "Personal"],
@@ -11461,7 +11750,7 @@ function migrateState(s) {
 }
 
 const defaultState = {
-  schemaVersion: 17,    // v17: el estado nace en la versión actual (los estados guardados migran en cadena)
+  schemaVersion: 18,    // v18: el estado nace en la versión actual (los estados guardados migran en cadena)
   profile: { name: "", timezone: "Europe/Madrid", locale: "es", theme: "system", widgets: null },
   goals: [],
   tasks: [],
@@ -11482,6 +11771,14 @@ const defaultState = {
     { id: "tkc_otros",    name: "Otros",     icon: "📦", color: "#64748b" },
   ],
   task_timer: null,     // TAREAS v18: temporizador persistente {taskId, startTs, accMs, paused}
+  goalCategories: [    // METAS v19: categorías personalizables {id, name, icon, color}
+    { id: "personal", name: "Personal",     icon: "🌱", color: "#8b9cff" },
+    { id: "career",   name: "Carrera",      icon: "🚀", color: "#60a5fa" },
+    { id: "health",   name: "Salud",        icon: "💪", color: "#34d399" },
+    { id: "finance",  name: "Finanzas",     icon: "💰", color: "#fbbf24" },
+    { id: "learning",  name: "Aprendizaje", icon: "📚", color: "#c084fc" },
+    { id: "other",    name: "Otros",        icon: "🎯", color: "#94a3b8" },
+  ],
   learnings: [],         // {id, subject, minutes, notes, date, ts}
   journal: [],           // {id, mood, text, date, ts}
   projects: [],          // {id, name, desc, purpose, icon, category, priority, status, startDate, date, goals[], createdAt, updatedAt}
@@ -16923,7 +17220,7 @@ function refreshGoalSurfaces() {
 function fillGoalSelect(sel, currentId) {
   if (!sel) return;
   sel.innerHTML = `<option value="">${glL("Sin meta", "No goal")}</option>` +
-    state.goals.filter(g => g.status !== "archived").map(g => `<option value="${g.id}">${escapeHtml(g.title)}</option>`).join("");
+    state.goals.filter(g => !["archived", "cancelled"].includes(g.status)).map(g => `<option value="${g.id}">${escapeHtml(g.title)}</option>`).join("");
   if (currentId) sel.value = currentId;
 }
 
@@ -17232,6 +17529,268 @@ function deleteHabit(id) {
    ============================================================ */
 
 /* ---------- i18n ---------- */
+/* ============================================================
+   METAS v19 · NÚCLEO (lógica de negocio)
+   Normalización idempotente, estados, tipos, motor de progreso
+   (manual · cuantificable · hitos ponderados · tareas incluidas ·
+   automático por vínculos · híbrido), historial de avances,
+   revisiones periódicas y relaciones con notas y diario.
+   ============================================================ */
+
+const GM_STATUSES = ["unstarted", "active", "paused", "completed", "cancelled", "archived"];
+const GM_ST = {
+  unstarted: { icon: "○",  color: "#94a3b8" },
+  active:    { icon: "▶",  color: "#34d399" },
+  paused:    { icon: "⏸",  color: "#f59e0b" },
+  completed: { icon: "✓",  color: "#10b981" },
+  cancelled: { icon: "✕",  color: "#64748b" },
+  archived:  { icon: "🗄", color: "#64748b" },
+};
+function gmSt(s) { return GM_ST[s] || GM_ST.active; }
+
+// tipos: resultado · cuantificable · por hitos · continua · basada en hábitos
+const GM_TYPES = ["outcome", "quantified", "milestones", "continuous", "habit_goal"];
+const GM_TYPE_ICON = { outcome: "🎯", quantified: "📈", milestones: "🚩", continuous: "♾", habit_goal: "🌱" };
+function gmTypeIcon(type) { return GM_TYPE_ICON[type] || "🎯"; }
+function gmTypeLabel(type) {
+  return { outcome: "gm2.t.outcome", quantified: "gm2.t.quantified", milestones: "gm2.t.milestones",
+    continuous: "gm2.t.continuous", habit_goal: "gm2.t.habit" }[type] || "gm2.t.outcome";
+}
+// prioridades 1-5: muy alta · alta · media · baja · sin prioridad
+const GM_PRIOS = {
+  1: { key: "top",  icon: "🔥", color: "#ef4444" },
+  2: { key: "high", icon: "🔺", color: "#f97316" },
+  3: { key: "mid",  icon: "●",  color: "#f59e0b" },
+  4: { key: "low",  icon: "🔻", color: "#3b82f6" },
+  5: { key: "none", icon: "·",  color: "#6b7390" },
+};
+function gmPrio(p) { return GM_PRIOS[p] || GM_PRIOS[p === 0 ? 5 : p] || GM_PRIOS[3]; }
+
+function gmNorm(g) {
+  if (g.type === "process") g.type = "continuous";         // legacy
+  if (!GM_TYPES.includes(g.type)) g.type = "outcome";
+  if (!g.status) g.status = "active";
+  if (g.purpose === undefined) g.purpose = "";
+  if (g.icon === undefined) g.icon = "";
+  if (g.unit === undefined) g.unit = "";
+  if (g.initialValue === undefined) g.initialValue = null;
+  if (g.currentValue === undefined) g.currentValue = null;
+  if (g.targetValue === undefined) g.targetValue = null;
+  if (g.resultCriteria === undefined) g.resultCriteria = "";
+  if (!Array.isArray(g.milestones)) g.milestones = [];
+  g.milestones.forEach(m => {
+    if (m.weight === undefined || !(+m.weight > 0)) m.weight = 1;
+    if (m.done === undefined) m.done = false;
+    if (m.doneAt === undefined) m.doneAt = null;
+    if (!Array.isArray(m.taskIds)) m.taskIds = [];
+    if (m.desc === undefined) m.desc = "";
+    if (m.note === undefined) m.note = "";
+    if (m.date === undefined) m.date = null;
+  });
+  if (!Array.isArray(g.trackedTaskIds)) g.trackedTaskIds = [];
+  if (!Array.isArray(g.hobbyIds)) g.hobbyIds = [];
+  if (!Array.isArray(g.tags)) g.tags = [];
+  if (g.isPinned === undefined) g.isPinned = false;
+  if (g.focus === undefined) g.focus = false;
+  if (!Array.isArray(g.reviews)) g.reviews = [];
+  if (!Array.isArray(g.history)) g.history = [];
+  if (g.startedAt === undefined) g.startedAt = null;
+  if (g.completedAt === undefined) g.completedAt = g.status === "completed" ? (g.updatedAt || g.createdAt || null) : null;
+  if (g.cancelledAt === undefined) g.cancelledAt = null;
+  if (g.progressMode === undefined) g.progressMode = "auto";
+  if (!g.priority) g.priority = 3;
+  return g;
+}
+function gmOpen(g) { return !["completed", "cancelled", "archived"].includes(g.status); }
+
+/* ---------- motor de progreso (una única fuente de verdad) ---------- */
+function gmQuantPct(g) {
+  const i = +g.initialValue || 0, t = +g.targetValue, c = +g.currentValue || 0;
+  if (t == null || isNaN(t) || t === i) return 0;
+  const pct = Math.round(100 * (c - i) / (t - i));
+  return g.type === "continuous" ? Math.max(0, pct) : Math.max(0, Math.min(100, pct)); // continua puede superar 100
+}
+function gmWeightedPct(g) {
+  const ms = g.milestones || [];
+  if (!ms.length) return 0;
+  const tw = ms.reduce((s, m) => s + Math.max(1, +m.weight || 1), 0);
+  const dw = ms.filter(m => m.done).reduce((s, m) => s + Math.max(1, +m.weight || 1), 0);
+  return Math.round(100 * dw / tw);
+}
+function gmTasksPct(g) {
+  const ids = g.trackedTaskIds || [];
+  if (!ids.length) return 0;
+  const list = ids.map(id => state.tasks.find(x => x.id === id)).filter(Boolean);
+  if (!list.length) return 0;
+  return Math.round(100 * list.filter(x => x.status === "done").length / list.length);
+}
+function gmProgress(g) {
+  gmNorm(g);
+  switch (g.progressMode) {
+    case "manual":
+      return Math.max(0, Math.min(100, Math.round(+g.manualProgress || 0)));
+    case "quantified":
+      return gmQuantPct(g);
+    case "milestones":
+      return gmWeightedPct(g);
+    case "tasks":
+      return gmTasksPct(g);
+    default: // "auto" y "hybrid": motor legado por vínculos (parts)
+      return goalProgress(g);
+  }
+}
+function gmModeLabel(g) {
+  return { manual: "gm2.m.manual", quantified: "gm2.m.quantified", milestones: "gm2.m.milestones", tasks: "gm2.m.tasks" }[g.progressMode]
+    || (g.progressMode === "hybrid" ? "gm2.m.hybrid" : "gm2.m.auto");
+}
+
+/* ---------- historial de avances ---------- */
+function gmLogProgress(g, source, note) {
+  const pct = gmProgress(g);
+  const h = g.history;
+  const last = h[h.length - 1];
+  if (last && last.pct === pct && source !== "review") return;   // sin ruido: solo cambios reales
+  h.push({ ts: Date.now(), pct, value: g.progressMode === "quantified" ? +g.currentValue || 0 : null, source, note: note || "" });
+  if (h.length > 100) h.splice(0, h.length - 100);
+}
+function gmSetProgress(g, pct, note) {
+  gmNorm(g);
+  g.progressMode = "manual";
+  g.manualProgress = Math.max(0, Math.min(100, Math.round(+pct || 0)));
+  g.updatedAt = Date.now();
+  gmAutoStart(g);
+  gmLogProgress(g, "manual", note);
+  saveState();
+}
+function gmSetValue(g, v, note) {
+  gmNorm(g);
+  if (g.initialValue == null && g.currentValue == null) g.initialValue = +v || 0;
+  g.currentValue = +v || 0;
+  if (g.type === "quantified" && !["manual"].includes(g.progressMode)) g.progressMode = "quantified";
+  g.updatedAt = Date.now();
+  gmAutoStart(g);
+  gmLogProgress(g, "value", note);
+  saveState();
+}
+
+/* ---------- hitos ---------- */
+function gmMilestoneToggle(g, id) {
+  const m = (g.milestones || []).find(x => x.id === id);
+  if (!m) return;
+  m.done = !m.done;
+  m.doneAt = m.done ? Date.now() : null;
+  g.updatedAt = Date.now();
+  if (g.type === "milestones" && g.progressMode === "auto") g.progressMode = "milestones";
+  gmAutoStart(g);
+  gmLogProgress(g, "milestone", m.title);
+  saveState();
+}
+function gmNextMilestone(g) {
+  return (g.milestones || []).filter(m => !m.done)
+    .sort((a, b) => (a.date || "9999-12-31").localeCompare(b.date || "9999-12-31"))[0] || null;
+}
+function gmNextAction(g) {
+  return goalLinkedTasks(g).filter(tkOpen)
+    .sort((a, b) => (tkIsOverdue(a, todayStr()) && !tkIsOverdue(b, todayStr()) ? -1 : 0) || (a.prio ?? 3) - (b.prio ?? 3) || (a.date || "9999").localeCompare(b.date || "9999"))[0] || null;
+}
+
+/* ---------- estados ---------- */
+function gmHistStatus(g, from, to, note) {
+  (g.history = g.history || []).push({ ts: Date.now(), pct: gmProgress(g), value: null, source: "status", note: from + " → " + to + (note ? " · " + note : "") });
+  if (g.history.length > 100) g.history.splice(0, g.history.length - 100);
+}
+function gmAutoStart(g) {
+  if (g.status === "unstarted") {
+    g.status = "active";
+    g.startedAt = g.startedAt || Date.now();
+    gmHistStatus(g, "unstarted", "active", "auto");
+  }
+}
+async function gmSetStatus(g, to, originEl) {
+  gmNorm(g);
+  const from = g.status;
+  if (!g || from === to) return;
+  g.status = to;
+  g.updatedAt = Date.now();
+  if (to === "active" && !g.startedAt) g.startedAt = Date.now();
+  if (to === "completed") g.completedAt = Date.now();
+  if (from === "completed") g.completedAt = null;
+  if (to === "cancelled") g.cancelledAt = Date.now();
+  gmHistStatus(g, from, to);
+  saveState();
+  // XP solo al pasar a completada (dedupe por entidad en el motor: una sola vez)
+  if (to === "completed" && from !== "completed" && state.gameSettings.gameEnabled) {
+    const r = emitGameEvent("GOAL_COMPLETED", { entityId: g.id });
+    await presentRewards(r, originEl);
+  }
+  try { if (typeof NotifyService !== "undefined" && typeof Notification !== "undefined" && Notification.permission === "granted") NotifyService.reschedule("goal-change"); } catch (e) {}
+  refreshGoalSurfaces();
+  if (typeof renderGoalDetail === "function" && document.getElementById("overlay-goaldetail")?.classList.contains("open")) renderGoalDetail();
+}
+async function toggleGoalStatus(id, originEl) {
+  const g = state.goals.find(x => x.id === id);
+  if (!g) return;
+  gmNorm(g);
+  if (g.status === "completed") await gmSetStatus(g, "active", originEl);      // reabrir
+  else if (g.status === "cancelled" || g.status === "archived") await gmSetStatus(g, "active", originEl);
+  else if (g.status === "paused") await gmSetStatus(g, "active", originEl);
+  else if (g.status === "unstarted") await gmSetStatus(g, "active", originEl); // empezar
+  else await gmSetStatus(g, "completed", originEl);
+}
+
+/* ---------- tiempo, notas y diario ---------- */
+function gmTimeSpent(g) {
+  const sesiones = state.learnings.filter(l => l.goalId === g.id).reduce((s, l) => s + (+l.minutes || 0), 0);
+  const tareas = goalLinkedTasks(g).reduce((s, tk) => s + tkTimeSpent(tk), 0);
+  return sesiones + tareas;
+}
+function gmLinkedNotes(g) { return state.knowledge.filter(k => k.goalId === g.id); }
+function gmLinkedDiary(g) {
+  const ids = new Set(state.links.filter(l => l.fromType === "goal" && l.fromId === g.id && l.toType === "journal").map(l => l.toId));
+  return state.journal.filter(j => ids.has(j.id));
+}
+function gmLinkDiary(g, entryId) {
+  if (!entryId || state.links.some(l => l.fromType === "goal" && l.fromId === g.id && l.toId === entryId && l.toType === "journal")) return;
+  state.links.push({ fromId: g.id, fromType: "goal", toId: entryId, toType: "journal", kind: "goal" });
+  saveState();
+}
+function gmUnlinkDiary(g, entryId) {
+  state.links = state.links.filter(l => !(l.fromType === "goal" && l.fromId === g.id && l.toId === entryId && l.toType === "journal"));
+  saveState();
+}
+
+/* ---------- revisiones periódicas ---------- */
+function gmAddReview(g, data) {
+  gmNorm(g);
+  g.reviews.push({
+    id: uid(), ts: Date.now(), date: todayStr(), pct: gmProgress(g),
+    value: g.progressMode === "quantified" ? +g.currentValue || 0 : null,
+    wins: data.wins || "", blockers: data.blockers || "", next: data.next || "", note: data.note || "",
+  });
+  g.updatedAt = Date.now();
+  gmAutoStart(g);
+  gmLogProgress(g, "review", data.next || "");
+  saveState();
+}
+function gmActivity(g, limit) {
+  const items = [];
+  (g.history || []).forEach(h => items.push({ ts: h.ts, kind: "progress", pct: h.pct, note: h.note, source: h.source }));
+  (g.reviews || []).forEach(r => items.push({ ts: r.ts, kind: "review", pct: r.pct, note: r.next || r.wins, }));
+  (g.milestones || []).filter(m => m.done && m.doneAt).forEach(m => items.push({ ts: m.doneAt, kind: "milestone", note: m.title }));
+  items.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  return limit ? items.slice(0, limit) : items;
+}
+function gmDueSoon(g, today) {
+  const d = today || todayStr();
+  return gmOpen(g) && g.date && g.date >= d && g.date <= tkShiftIso(d, 14);
+}
+function gmStale(g) {
+  if (!gmOpen(g) || g.status !== "active") return false;
+  const acts = gmActivity(g, 1);
+  if (!acts.length) return (Date.now() - (g.createdAt || 0)) > 30 * 86400000;
+  return (Date.now() - acts[0].ts) > 30 * 86400000;
+}
+
 const GOALS2_I18N = {
   es: {
     "goals2.active": "Activos", "goals2.completed": "Completados", "goals2.archived": "Archivados",
@@ -17261,6 +17820,62 @@ const GOALS2_I18N = {
     "goals2.mainOn": "Es tu objetivo principal", "goals2.days": "días", "goals2.today": "hoy",
     "goals2.tomorrow": "mañana", "goals2.inDays": "en {n} días", "goals2.lateDays": "{n} días de retraso",
     "goals2.auto": "Automático",
+    // --- METAS v19 (gm2) ---
+    "gm2.sub": "Define qué quieres conseguir y conviértelo en pasos reales",
+    "gm2.new": "Nueva meta", "gm2.statsBtn": "Estadísticas",
+    "gm2.v.all": "Todas", "gm2.v.unstarted": "Sin empezar", "gm2.v.active": "Activas",
+    "gm2.v.paused": "En pausa", "gm2.v.completed": "Completadas", "gm2.v.archived": "Archivadas",
+    "gm2.view.card": "Tarjetas", "gm2.view.list": "Lista",
+    "gm2.nActive": "Activas", "gm2.nDone": "Completadas", "gm2.nDue": "Próximas", "gm2.nPaused": "En pausa",
+    "gm2.pinned": "⭐ Prioritarias", "gm2.nextMilestones": "🚩 Próximos hitos", "gm2.recent": "🕘 Actividad reciente",
+    "gm2.quickAdvance": "Registrar avance",
+    "gm2.t.outcome": "Resultado", "gm2.t.quantified": "Cuantificable", "gm2.t.milestones": "Por hitos",
+    "gm2.t.continuous": "Continua", "gm2.t.habit": "Basada en hábitos",
+    "gm2.p.top": "Muy alta", "gm2.p.high": "Alta", "gm2.p.mid": "Media", "gm2.p.low": "Baja", "gm2.p.none": "Sin prioridad",
+    "gm2.s.unstarted": "Sin empezar", "gm2.s.active": "Activa", "gm2.s.paused": "En pausa",
+    "gm2.s.completed": "Completada", "gm2.s.cancelled": "Cancelada", "gm2.s.archived": "Archivada",
+    "gm2.m.manual": "Manual", "gm2.m.quantified": "Por valor", "gm2.m.milestones": "Por hitos",
+    "gm2.m.tasks": "Por tareas", "gm2.m.auto": "Automático (vínculos)", "gm2.m.hybrid": "Híbrido",
+    "gm2.f.purpose": "¿Por qué es importante para ti?", "gm2.f.purposePh": "Tu motivación real…",
+    "gm2.f.initial": "Valor inicial", "gm2.f.targetV": "Valor objetivo", "gm2.f.currentV": "Valor actual",
+    "gm2.f.unit": "Unidad", "gm2.f.unitPh": "€, h, libros, km…",
+    "gm2.f.criteria": "Criterios para considerarla completada", "gm2.f.criteriaPh": "¿Qué tiene que haber pasado para darla por hecha?",
+    "gm2.f.milestones": "Hitos", "gm2.f.addMs": "+ Añadir hito", "gm2.f.msPh": "Ej. Completar nivel A1",
+    "gm2.f.weight": "peso", "gm2.f.icon": "Icono", "gm2.f.iconPh": "🎯", "gm2.f.tags": "Etiquetas",
+    "gm2.f.tagsPh": "separadas por coma", "gm2.f.hobbies": "Hobbies relacionados",
+    "gm2.f.pin": "Prioritaria (fijada arriba)", "gm2.f.focus": "En enfoque actual",
+    "gm2.f.more": "Más opciones", "gm2.f.progressMode": "Modo de progreso",
+    "gm2.f.byType": "Los campos se adaptan al tipo de meta",
+    "gm2.d.tabs.resumen": "Resumen", "gm2.d.tabs.hitos": "Hitos", "gm2.d.tabs.tareas": "Tareas",
+    "gm2.d.tabs.vinculos": "Vínculos", "gm2.d.tabs.sesiones": "Sesiones", "gm2.d.tabs.actividad": "Actividad",
+    "gm2.d.start": "▶ Empezar", "gm2.d.pause": "⏸ Pausar", "gm2.d.resume": "▶ Reanudar",
+    "gm2.d.complete": "✓ Completar", "gm2.d.reopen": "↩ Reabrir", "gm2.d.restore": "↩ Restaurar",
+    "gm2.d.nextMs": "Próximo hito", "gm2.d.nextAction": "Siguiente acción",
+    "gm2.d.setPct": "Ajustar progreso", "gm2.d.setValue": "Registrar valor actual",
+    "gm2.d.value": "Valor", "gm2.d.target": "Objetivo",
+    "gm2.ms.empty": "Sin hitos todavía", "gm2.ms.add": "＋ Añadir hito",
+    "gm2.tk.create": "＋ Tarea", "gm2.tk.link": "Vincular existente", "gm2.tk.unlink": "Desvincular",
+    "gm2.tk.track": "Incluir en el progreso", "gm2.tk.tracked": "{n} en el cálculo",
+    "gm2.tk.empty": "Sin tareas vinculadas",
+    "gm2.hb.create": "＋ Hábito", "gm2.hb.empty": "Sin hábitos vinculados",
+    "gm2.ho.empty": "Sin hobbies relacionados",
+    "gm2.sn.start": "▶ Iniciar sesión", "gm2.sn.total": "Tiempo dedicado",
+    "gm2.sn.empty": "Sin sesiones registradas",
+    "gm2.no.create": "＋ Nota", "gm2.no.empty": "Sin notas vinculadas",
+    "gm2.dl.link": "Vincular entrada del diario", "gm2.dl.empty": "Sin entradas del diario vinculadas",
+    "gm2.rv.add": "Registrar revisión", "gm2.rv.wins": "Qué ha avanzado", "gm2.rv.blockers": "Dificultades",
+    "gm2.rv.next": "Próximo paso", "gm2.rv.note": "Notas", "gm2.rv.empty": "Sin revisiones todavía",
+    "gm2.ac.empty": "Sin actividad registrada", "gm2.ac.source.manual": "Ajuste manual",
+    "gm2.ac.source.value": "Valor actualizado", "gm2.ac.source.milestone": "Hito",
+    "gm2.ac.source.review": "Revisión", "gm2.ac.source.task": "Tarea completada", "gm2.ac.source.status": "Estado",
+    "gm2.st.title": "Estadísticas de metas", "gm2.st.milestonesDone": "Hitos completados",
+    "gm2.st.time": "Tiempo dedicado", "gm2.st.advances": "Avances registrados",
+    "gm2.st.byCat": "Por categoría", "gm2.st.stale": "Sin actividad (30 días)",
+    "gm2.st.quant": "Evolución cuantificables", "gm2.st.completedIn": "Completadas en el periodo",
+    "gm2.st.noData": "Sin datos en este periodo",
+    "gm2.dueSoon": "Próxima a vencer", "gm2.focus": "Enfoque",
+    "gm2.confirmDelete": "¿Eliminar esta meta?",
+    "gm2.confirmDeleteD": "Sus tareas, hábitos y sesiones se conservan, sin meta.",
   },
   en: {
     "goals2.active": "Active", "goals2.completed": "Completed", "goals2.archived": "Archived",
@@ -17289,7 +17904,63 @@ const GOALS2_I18N = {
     "goals2.confirmMainOff": "Unset as main goal?",
     "goals2.mainOn": "This is your main goal", "goals2.days": "days", "goals2.today": "today",
     "goals2.tomorrow": "tomorrow", "goals2.inDays": "in {n} days", "goals2.lateDays": "{n} days late",
-    "goals2.auto": "Automatic",
+        "goals2.auto": "Automatic",
+    // --- METAS v19 (gm2) ---
+    "gm2.sub": "Define what you want to achieve and turn it into real steps",
+    "gm2.new": "New goal", "gm2.statsBtn": "Stats",
+    "gm2.v.all": "All", "gm2.v.unstarted": "Not started", "gm2.v.active": "Active",
+    "gm2.v.paused": "Paused", "gm2.v.completed": "Completed", "gm2.v.archived": "Archived",
+    "gm2.view.card": "Cards", "gm2.view.list": "List",
+    "gm2.nActive": "Active", "gm2.nDone": "Completed", "gm2.nDue": "Due soon", "gm2.nPaused": "Paused",
+    "gm2.pinned": "⭐ Priority goals", "gm2.nextMilestones": "🚩 Upcoming milestones", "gm2.recent": "🕘 Recent activity",
+    "gm2.quickAdvance": "Log progress",
+    "gm2.t.outcome": "Outcome", "gm2.t.quantified": "Quantified", "gm2.t.milestones": "Milestones",
+    "gm2.t.continuous": "Continuous", "gm2.t.habit": "Habit-based",
+    "gm2.p.top": "Very high", "gm2.p.high": "High", "gm2.p.mid": "Medium", "gm2.p.low": "Low", "gm2.p.none": "No priority",
+    "gm2.s.unstarted": "Not started", "gm2.s.active": "Active", "gm2.s.paused": "Paused",
+    "gm2.s.completed": "Completed", "gm2.s.cancelled": "Cancelled", "gm2.s.archived": "Archived",
+    "gm2.m.manual": "Manual", "gm2.m.quantified": "By value", "gm2.m.milestones": "By milestones",
+    "gm2.m.tasks": "By tasks", "gm2.m.auto": "Automatic (links)", "gm2.m.hybrid": "Hybrid",
+    "gm2.f.purpose": "Why does it matter to you?", "gm2.f.purposePh": "Your real motivation…",
+    "gm2.f.initial": "Initial value", "gm2.f.targetV": "Target value", "gm2.f.currentV": "Current value",
+    "gm2.f.unit": "Unit", "gm2.f.unitPh": "€, h, books, km…",
+    "gm2.f.criteria": "Completion criteria", "gm2.f.criteriaPh": "What must be true to call it done?",
+    "gm2.f.milestones": "Milestones", "gm2.f.addMs": "+ Add milestone", "gm2.f.msPh": "e.g. Finish A1 level",
+    "gm2.f.weight": "weight", "gm2.f.icon": "Icon", "gm2.f.iconPh": "🎯", "gm2.f.tags": "Tags",
+    "gm2.f.tagsPh": "comma separated", "gm2.f.hobbies": "Related hobbies",
+    "gm2.f.pin": "Priority (pinned on top)", "gm2.f.focus": "In current focus",
+    "gm2.f.more": "More options", "gm2.f.progressMode": "Progress mode",
+    "gm2.f.byType": "Fields adapt to the goal type",
+    "gm2.d.tabs.resumen": "Summary", "gm2.d.tabs.hitos": "Milestones", "gm2.d.tabs.tareas": "Tasks",
+    "gm2.d.tabs.vinculos": "Links", "gm2.d.tabs.sesiones": "Sessions", "gm2.d.tabs.actividad": "Activity",
+    "gm2.d.start": "▶ Start", "gm2.d.pause": "⏸ Pause", "gm2.d.resume": "▶ Resume",
+    "gm2.d.complete": "✓ Complete", "gm2.d.reopen": "↩ Reopen", "gm2.d.restore": "↩ Restore",
+    "gm2.d.nextMs": "Next milestone", "gm2.d.nextAction": "Next action",
+    "gm2.d.setPct": "Adjust progress", "gm2.d.setValue": "Log current value",
+    "gm2.d.value": "Value", "gm2.d.target": "Target",
+    "gm2.ms.empty": "No milestones yet", "gm2.ms.add": "＋ Add milestone",
+    "gm2.tk.create": "＋ Task", "gm2.tk.link": "Link existing", "gm2.tk.unlink": "Unlink",
+    "gm2.tk.track": "Include in progress", "gm2.tk.tracked": "{n} in the calc",
+    "gm2.tk.empty": "No linked tasks",
+    "gm2.hb.create": "＋ Habit", "gm2.hb.empty": "No linked habits",
+    "gm2.ho.empty": "No related hobbies",
+    "gm2.sn.start": "▶ Start session", "gm2.sn.total": "Time tracked",
+    "gm2.sn.empty": "No sessions logged",
+    "gm2.no.create": "＋ Note", "gm2.no.empty": "No linked notes",
+    "gm2.dl.link": "Link journal entry", "gm2.dl.empty": "No linked journal entries",
+    "gm2.rv.add": "Log review", "gm2.rv.wins": "What moved forward", "gm2.rv.blockers": "Difficulties",
+    "gm2.rv.next": "Next step", "gm2.rv.note": "Notes", "gm2.rv.empty": "No reviews yet",
+    "gm2.ac.empty": "No activity logged", "gm2.ac.source.manual": "Manual adjustment",
+    "gm2.ac.source.value": "Value updated", "gm2.ac.source.milestone": "Milestone",
+    "gm2.ac.source.review": "Review", "gm2.ac.source.task": "Task completed", "gm2.ac.source.status": "Status",
+    "gm2.st.title": "Goal stats", "gm2.st.milestonesDone": "Milestones completed",
+    "gm2.st.time": "Time tracked", "gm2.st.advances": "Progress entries",
+    "gm2.st.byCat": "By category", "gm2.st.stale": "No activity (30 days)",
+    "gm2.st.quant": "Quantified evolution", "gm2.st.completedIn": "Completed in range",
+    "gm2.st.noData": "No data in this range",
+    "gm2.dueSoon": "Due soon", "gm2.focus": "Focus",
+    "gm2.confirmDelete": "Delete this goal?",
+    "gm2.confirmDeleteD": "Its tasks, habits and sessions are kept, unlinked.",
   },
 };
 try {
@@ -17298,15 +17969,25 @@ try {
 
 /* ---------- preferencias de vista (no tocan datos) ---------- */
 const GG_UI_KEY = "lifeos.goals.ui";
+let gmAdvOpen = false;
 let ggUI = (() => {
   try {
     const p = JSON.parse(localStorage.getItem(GG_UI_KEY) || "null");
     if (p) return {
-      filter: ["all", "active", "completed", "archived"].includes(p.filter) ? p.filter : "active",
-      sort: ["priority", "date", "progress", "created"].includes(p.sort) ? p.sort : "priority",
+      // migración v19: filter → view (active/completed/archived/all se conservan)
+      view: ["all", "unstarted", "active", "paused", "completed", "archived"].includes(p.view) ? p.view
+        : ({ active: "active", completed: "completed", archived: "archived", all: "all" }[p.filter] || "active"),
+      sort: ["priority", "date", "progress", "created", "modified", "alpha"].includes(p.sort) ? p.sort : "priority",
+      list: p.list === "list" ? "list" : "card",
+      adv: {
+        cat: p.adv && p.adv.cat != null ? p.adv.cat : "",
+        prio: p.adv && p.adv.prio != null ? p.adv.prio : "",
+        type: p.adv && p.adv.type != null ? p.adv.type : "",
+        tag: p.adv && p.adv.tag != null ? p.adv.tag : "",
+      },
     };
   } catch (e) {}
-  return { filter: "active", sort: "priority" };
+  return { view: "active", sort: "priority", list: "card", adv: { cat: "", prio: "", type: "", tag: "" } };
 })();
 function ggSaveUI() { try { localStorage.setItem(GG_UI_KEY, JSON.stringify(ggUI)); } catch (e) {} }
 
@@ -17349,65 +18030,123 @@ function ggArchive(id, archived) {
 function renderGoals() {
   const host = document.getElementById("goal-list");
   if (!host) return;
-  // Migración: las antiguas submetas pasan a ser metas independientes.
-  // Se eliminan los datos de hitos y la jerarquía obsoleta sin borrar ninguna meta.
-  let goalsMigrated = false;
-  (state.goals || []).forEach(goal => {
-    if (Object.prototype.hasOwnProperty.call(goal, "parentGoalId")) { delete goal.parentGoalId; goalsMigrated = true; }
-    if (Object.prototype.hasOwnProperty.call(goal, "milestones")) { delete goal.milestones; goalsMigrated = true; }
-  });
-  if (goalsMigrated) saveState();
   const L = state.profile.locale === "en" ? "en" : "es";
   const E = (s) => escapeHtml(String(s ?? ""));
+  const today = todayStr();
+  state.goals.forEach(gmNorm);
 
   if (state.goals.length === 0) {
     host.innerHTML = `<div class="empty"><div class="emoji">🎯</div><p>${t("goals.empty")}</p><button class="btn" onclick="openGoalForm()">${t("goals.emptyCta")}</button></div>`;
     return;
   }
 
-  const actives = state.goals.filter(g => g.status === "active");
-  const done = state.goals.filter(g => g.status === "completed");
-  const avg = actives.length ? Math.round(actives.reduce((s, g) => s + goalProgress(g), 0) / actives.length) : 0;
+  const all = state.goals;
+  const byView = {
+    all: all, unstarted: all.filter(g => g.status === "unstarted"),
+    active: all.filter(g => g.status === "active"), paused: all.filter(g => g.status === "paused"),
+    completed: all.filter(g => g.status === "completed"), archived: all.filter(g => g.status === "archived" || g.status === "cancelled"),
+  };
+  const actives = byView.active, done = byView.completed;
+  const dueSoon = all.filter(g => gmDueSoon(g, today));
+  const pinned = all.filter(g => g.isPinned && gmOpen(g)).sort((a, b) => (a.priority || 3) - (b.priority || 3));
   const main = ggMainGoal();
+  const avg = actives.length ? Math.round(actives.reduce((s, g) => s + gmProgress(g), 0) / actives.length) : 0;
 
-  /* --- cabecera + resumen --- */
+  /* --- hitos próximos (todas las metas abiertas) --- */
+  const nextMs = [];
+  all.filter(gmOpen).forEach(g => {
+    const m = gmNextMilestone(g);
+    if (m) nextMs.push({ g, m });
+  });
+  nextMs.sort((a, b) => ((a.m.date || "9999-12-31").localeCompare(b.m.date || "9999-12-31")) || (a.g.priority || 3) - (b.g.priority || 3));
+  const msTop = nextMs.slice(0, 3);
+
+  /* --- actividad reciente --- */
+  const feed = [];
+  all.forEach(g => gmActivity(g, 3).forEach(a => feed.push({ ...a, goal: g })));
+  feed.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  const feedTop = feed.slice(0, 3);
+  const srcIcon = { manual: "🎚", value: "📈", milestone: "🚩", review: "📝", status: "🔄", task: "✅" };
+
+  /* --- cabecera + resumen compacto --- */
   let html = `
     <div class="gg-hero">
       <div class="gg-hero-top">
         <div class="gg-htxt">
           <h1><span class="gg-crown">⭐</span> ${E(t("goals.title"))}</h1>
-          <div class="gg-desc">${E(t("goals.sub"))}</div>
+          <div class="gg-desc">${E(t("gm2.sub"))}</div>
         </div>
-        <button class="gg-new" id="gg-new" type="button">＋ ${E(L === "es" ? "Nuevo objetivo" : "New goal")}</button>
+        <div class="gm-hero-acts">
+          <button class="gg-new" id="gg-new" type="button">＋ ${E(t("gm2.new"))}</button>
+          <button class="tk-toolbtn" id="gg-advance" type="button" title="${E(t("gm2.quickAdvance"))}">📈</button>
+          <button class="tk-toolbtn" id="gg-stats" type="button" title="${E(t("gm2.statsBtn"))}">📊</button>
+        </div>
       </div>
       <div class="gg-stats">
-        <div class="gg-stat"><div class="v">${actives.length}</div><div class="l">${E(t("goals2.active"))}</div></div>
-        <div class="gg-stat"><div class="v">${done.length}</div><div class="l">${E(t("goals2.completed"))}</div></div>
+        <button class="gg-stat" data-ggv="active" type="button"><div class="v">${actives.length}</div><div class="l">${E(t("gm2.nActive"))}</div></button>
+        <button class="gg-stat" data-ggv="completed" type="button"><div class="v">${done.length}</div><div class="l">${E(t("gm2.nDone"))}</div></button>
+        <button class="gg-stat warn" data-ggv="active" type="button"><div class="v">${dueSoon.length}</div><div class="l">${E(t("gm2.nDue"))}</div></button>
+        <button class="gg-stat" data-ggv="paused" type="button"><div class="v">${byView.paused.length}</div><div class="l">${E(t("gm2.nPaused"))}</div></button>
         <div class="gg-stat gold"><div class="v">${avg}%</div><div class="l">${E(t("goals2.avgProgress"))}</div></div>
       </div>
       <div class="gg-gbarwrap" title="${E(t("goals2.globalProgress"))}">
         <div class="gg-gbarlabels"><span>${E(t("goals2.globalProgress"))}</span><span>${avg}%</span></div>
         <div class="gg-bar"><span style="width:${avg}%"></span></div>
       </div>
-    </div>
-    <div class="gg-toolbar">
-      <button class="gg-chip${ggUI.filter === "all" ? " on" : ""}" data-ggf="all">${E(t("goals2.filters.all"))}</button>
-      <button class="gg-chip${ggUI.filter === "active" ? " on" : ""}" data-ggf="active">${E(t("goals2.active"))}</button>
-      <button class="gg-chip${ggUI.filter === "completed" ? " on" : ""}" data-ggf="completed">${E(t("goals2.completed"))}</button>
-      <button class="gg-chip${ggUI.filter === "archived" ? " on" : ""}" data-ggf="archived">${E(t("goals2.archived"))}</button>
-      <select class="gg-sort" id="gg-sort" aria-label="${E(t("goals2.sort"))}">
-        <option value="priority"${ggUI.sort === "priority" ? " selected" : ""}>${E(t("goals2.sort.priority"))}</option>
-        <option value="date"${ggUI.sort === "date" ? " selected" : ""}>${E(t("goals2.sort.date"))}</option>
-        <option value="progress"${ggUI.sort === "progress" ? " selected" : ""}>${E(t("goals2.sort.progress"))}</option>
-        <option value="created"${ggUI.sort === "created" ? " selected" : ""}>${E(t("goals2.sort.created"))}</option>
-      </select>
     </div>`;
 
-  /* --- objetivo principal (o selector) --- */
-  if (main) {
-    const parts = goalProgressParts(main);
-    const pct = goalProgress(main);
+  /* --- bloque: prioritarias --- */
+  if (pinned.length) {
+    html += `
+    <div class="gm-block">
+      <div class="gm-block-h">${E(t("gm2.pinned"))} · ${pinned.length}</div>
+      <div class="gm-pin-row">${pinned.slice(0, 4).map(g => {
+        const pct = gmProgress(g);
+        const di = ggDateInfo(g.date);
+        return `<button class="gm-pin" data-ggd="${g.id}" type="button" style="--gmc:${(goalCategories().find(c => c.id === g.categoryId) || { color: "var(--accent)" }).color}">
+          <span class="gm-pin-t">${gmTypeIcon(g.type)} ${E(g.title)}</span>
+          <span class="gm-pin-bar"><span style="width:${pct}%"></span></span>
+          <span class="gm-pin-m">${pct}%${di ? " · " + E(di.label) : ""}</span>
+        </button>`;
+      }).join("")}</div>
+    </div>`;
+  }
+
+  /* --- bloque: próximos hitos --- */
+  if (msTop.length) {
+    html += `
+    <div class="gm-block">
+      <div class="gm-block-h">${E(t("gm2.nextMilestones"))}</div>
+      ${msTop.map(({ g, m }) => `
+        <button class="gm-msrow" data-ggd="${g.id}" type="button">
+          <span class="gm-ms-ic">🚩</span>
+          <span class="gm-ms-t">${E(m.title)}</span>
+          <span class="hint">${E(g.title.slice(0, 24))}</span>
+          ${m.date ? `<span class="gg-tag${m.date < today ? " warn" : ""}">📅 ${E(m.date.slice(8) + "/" + m.date.slice(5, 7))}</span>` : ""}
+        </button>`).join("")}
+    </div>`;
+  }
+
+  /* --- bloque: actividad reciente --- */
+  if (feedTop.length) {
+    html += `
+    <div class="gm-block">
+      <div class="gm-block-h">${E(t("gm2.recent"))}</div>
+      ${feedTop.map(a => `
+        <div class="gm-actrow" data-ggd="${a.goal.id}" style="cursor:pointer">
+          <span class="gm-act-ic">${srcIcon[a.source] || "•"}</span>
+          <span class="gm-act-t">${E(a.goal.title.slice(0, 30))}</span>
+          <span class="hint">${E((a.note || t("gm2.ac.source." + (["manual", "value", "milestone", "review", "task"].includes(a.source) ? a.source : "review"))).slice(0, 34))}</span>
+          <span class="gg-tag">${a.pct != null ? a.pct + "%" : ""}</span>
+        </div>`).join("")}
+    </div>`;
+  }
+
+  /* --- objetivo principal (conservado) --- */
+  if (main && (ggUI.view === "all" || ggUI.view === "active")) {
+    const pct = gmProgress(main);
     const di = ggDateInfo(main.date);
+    const nm = gmNextMilestone(main);
     html += `
     <div class="gg-main">
       <div class="gg-main-label">⭐ ${E(t("goals2.main"))}</div>
@@ -17420,83 +18159,130 @@ function renderGoals() {
       </div>
       <div class="gg-main-bar"><div class="gg-bar"><span style="width:${pct}%"></span></div></div>
       <div class="gg-main-meta">
-        <span class="gg-tag" style="color:${ggPrioColor(main.priority)}">⚡ PRI ${main.priority}</span>
-        <span class="gg-tag">${ggTypeIcon(main.type)} ${E(ggTypeLabel(main.type))}</span>
+        <span class="gg-tag" style="color:${gmPrio(main.priority).color}">${gmPrio(main.priority).icon} ${E(t("gm2.p." + gmPrio(main.priority).key))}</span>
+        <span class="gg-tag">${gmTypeIcon(main.type)} ${E(t(gmTypeLabel(main.type)))}</span>
         ${di ? `<span class="gg-tag${di.overdue ? " warn" : ""}">📅 ${E(di.label)}</span>` : ""}
       </div>
-      <div class="gg-main-links">
-        <span class="gg-tag">✅ <b>${parts.taskDone}/${parts.tasks}</b> ${E(t("goals2.tasksN"))}</span>
-        <span class="gg-tag">🌱 <b>${parts.habits}</b> ${E(t("goals2.habitsN"))}</span>
-        <span class="gg-tag">📚 <b>${parts.sessions}</b> ${E(t("goals2.sessionsN"))} · <b>${parts.sessionMinutes}</b>′</span>
-      </div>
+      ${nm ? `<div class="gm-nextline">🚩 ${E(t("gm2.d.nextMs"))}: <b>${E(nm.title)}</b></div>` : ""}
       <div class="gg-main-acts">
         <button class="gg-act gold" data-ggd="${main.id}">${E(t("goals2.viewDetail"))}</button>
         <button class="gg-act" data-ggmain="${main.id}" title="${E(t("goals2.unsetMain"))}">★</button>
       </div>
     </div>`;
-  } else if (actives.length && ggUI.filter !== "completed" && ggUI.filter !== "archived") {
-    html += `
-    <div class="gg-pick">
-      <div>
-        <div class="t">⭐ ${E(t("goals2.mainPick"))}</div>
-        <div class="d">${E(t("goals2.mainPickD"))}</div>
-      </div>
-      <div class="gg-pick-chips">
-        ${actives.slice(0, 6).map(g => `<button class="gg-chip" data-ggmain="${g.id}">${ggTypeIcon(g.type)} ${E(g.title)}</button>`).join("")}
-      </div>
-    </div>`;
   }
 
-  /* --- lista de objetivos secundarios --- */
-  let list = state.goals.filter(g => {
-    if (ggUI.filter !== "all" && g.status !== ggUI.filter) return false;
-    if (main && (ggUI.filter === "all" || ggUI.filter === "active") && g.id === main.id) return false;
-    return true;
-  });
+  /* --- toolbar: vistas + tarjeta/lista + orden --- */
+  html += `
+    <div class="gg-toolbar">
+      ${["all", "unstarted", "active", "paused", "completed", "archived"].map(v =>
+        `<button class="gg-chip${ggUI.view === v ? " on" : ""}" data-ggv="${v}">${E(t("gm2.v." + v))}</button>`).join("")}
+      <span class="gm-tool-spacer"></span>
+      <button class="tk-toolbtn${ggUI.list === "list" ? "" : " on"}" data-ggl="card" title="${E(t("gm2.view.card"))}">▦</button>
+      <button class="tk-toolbtn${ggUI.list === "list" ? " on" : ""}" data-ggl="list" title="${E(t("gm2.view.list"))}">☰</button>
+      <select class="gg-sort" id="gg-sort" aria-label="${E(t("goals2.sort"))}">
+        <option value="priority"${ggUI.sort === "priority" ? " selected" : ""}>${E(t("goals2.sort.priority"))}</option>
+        <option value="date"${ggUI.sort === "date" ? " selected" : ""}>${E(t("goals2.sort.date"))}</option>
+        <option value="progress"${ggUI.sort === "progress" ? " selected" : ""}>${E(t("goals2.sort.progress"))}</option>
+        <option value="created"${ggUI.sort === "created" ? " selected" : ""}>${E(t("goals2.sort.created"))}</option>
+        <option value="modified"${ggUI.sort === "modified" ? " selected" : ""}>${E(glL("Modificación", "Modified"))}</option>
+        <option value="alpha"${ggUI.sort === "alpha" ? " selected" : ""}>${E(glL("Alfabético", "A–Z"))}</option>
+      </select>
+    </div>`;
+
+  /* --- filtros avanzados --- */
+  const adv = ggUI.adv || {};
+  const advN = ["cat", "prio", "type", "tag"].filter(k => adv[k]).length;
+  html += `
+    <div class="gm-adv${gmAdvOpen ? " open" : ""}" id="gm-adv">
+      <div class="row"><div class="rl">${E(t("goalform.category") || "Categoría")}</div><select data-gmf="cat"></select></div>
+      <div class="row"><div class="rl">${E(t("goals2.prio") || "Prioridad")}</div>
+        <div class="prios">
+          <button class="gg-chip" data-gmfp="">${E(t("goals2.filters.all"))}</button>
+          ${[1, 2, 3, 4, 5].map(p => `<button class="gg-chip${adv.prio == p ? " on" : ""}" data-gmfp="${p}">${gmPrio(p).icon} ${E(t("gm2.p." + gmPrio(p).key))}</button>`).join("")}
+        </div>
+      </div>
+      <div class="row"><div class="rl">${E(t("goals2.type") || "Tipo")}</div>
+        <div class="prios">
+          <button class="gg-chip${adv.type ? "" : " on"}" data-gmft="">${E(t("goals2.filters.all"))}</button>
+          ${GM_TYPES.map(ty => `<button class="gg-chip${adv.type === ty ? " on" : ""}" data-gmft="${ty}">${gmTypeIcon(ty)} ${E(t(gmTypeLabel(ty)))}</button>`).join("")}
+        </div>
+      </div>
+      <div class="row"><div class="rl">${E(t("goalform.tags") || "Etiquetas")}</div><select data-gmf="tag"></select></div>
+      <div class="foot"><button class="tk-clear" data-gmf-clear>✕ ${E(t("tasks2.clean") || "Limpiar")}</button></div>
+    </div>`;
+
+  /* --- lista según vista + filtros --- */
+  let list = byView[ggUI.view] || all;
+  if (adv.cat) list = list.filter(g => g.categoryId === adv.cat);
+  if (adv.prio) list = list.filter(g => String(g.priority) === String(adv.prio));
+  if (adv.type) list = list.filter(g => g.type === adv.type);
+  if (adv.tag) list = list.filter(g => (g.tags || []).includes(adv.tag));
   const sorters = {
     priority: (a, b) => (a.priority || 3) - (b.priority || 3) || (a.date || "9999").localeCompare(b.date || "9999"),
     date: (a, b) => (a.date || "9999-12-31").localeCompare(b.date || "9999-12-31"),
-    progress: (a, b) => goalProgress(b) - goalProgress(a),
+    progress: (a, b) => gmProgress(b) - gmProgress(a),
     created: (a, b) => (b.createdAt || 0) - (a.createdAt || 0),
+    modified: (a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0),
+    alpha: (a, b) => (a.title || "").localeCompare(b.title || ""),
   };
-  list.sort(sorters[ggUI.sort] || sorters.priority);
-  // En "Todos": activos primero, luego completados y archivados (sort estable conserva el orden elegido)
-  const statusRank = (g) => g.status === "active" ? 0 : g.status === "completed" ? 1 : 2;
-  if (ggUI.filter === "all") list.sort((a, b) => statusRank(a) - statusRank(b));
+  list = list.slice().sort(sorters[ggUI.sort] || sorters.priority);
+  if (main && list.includes(main) && (ggUI.view === "all" || ggUI.view === "active")) list = list.filter(g => g.id !== main.id);
 
   if (!list.length) {
     html += `<div class="empty"><div class="emoji">🗂</div><p>${E(t("goals2.noInView"))}</p><div class="d" style="font-size:.74rem;color:var(--text-mute)">${E(t("goals2.noInViewD"))}</div></div>`;
+  } else if (ggUI.list === "list") {
+    html += `<div class="gm-listrows">` + list.map(g => {
+      const pct = gmProgress(g);
+      const di = ggDateInfo(g.date);
+      const cat = goalCategories().find(c => c.id === g.categoryId);
+      return `
+      <div class="gm-lrow${g.status === "completed" ? " done" : ""}" data-ggd="${g.id}">
+        <span class="gm-lring" style="--p:${pct}">${pct}%</span>
+        <span class="gm-lt">${E(g.title)}</span>
+        ${g.isPinned ? `<span class="gg-tag gold">★</span>` : ""}
+        ${cat ? `<span class="gg-tag" style="color:${E(cat.color)}">${E(cat.icon)} ${E(cat.name)}</span>` : ""}
+        ${g.status !== "active" ? `<span class="gg-tag">${gmSt(g.status).icon} ${E(t("gm2.s." + g.status))}</span>` : ""}
+        ${di ? `<span class="gg-tag${di.overdue && g.status !== "completed" ? " warn" : ""}">📅 ${E(di.label)}</span>` : ""}
+      </div>`;
+    }).join("") + `</div>`;
   } else {
     html += `<div class="gg-list">` + list.map(g => {
-      const pct = goalProgress(g);
-      const parts = goalProgressParts(g);
+      const pct = gmProgress(g);
       const isDone = g.status === "completed";
-      const isArch = g.status === "archived";
+      const isArch = g.status === "archived" || g.status === "cancelled";
       const di = ggDateInfo(g.date);
-      const missing = !goalHasRequiredLinks(g);
+      const cat = goalCategories().find(c => c.id === g.categoryId);
+      const pr = gmPrio(g.priority);
+      const nm = gmNextMilestone(g);
+      const na = gmNextAction(g);
       const isMain = main && main.id === g.id;
       return `
       <div class="gg-card${isDone ? " done" : ""}${isArch ? " archived" : ""}${isMain ? " ismain" : ""}" data-ggd="${g.id}">
         ${ggRingHTML(pct, "r46", isDone)}
         <div class="gg-grow">
           <div class="gg-title-row">
+            ${g.icon ? `<span class="gm-gicon">${E(g.icon)}</span>` : ""}
             <span class="gg-title">${E(g.title)}</span>
             ${isMain ? `<span class="gg-tag gold">★</span>` : ""}
+            ${g.isPinned ? `<span class="gg-tag gold" title="${E(t("gm2.pinned"))}">⭐</span>` : ""}
+            ${g.status === "paused" ? `<span class="gg-tag">⏸ ${E(t("gm2.s.paused"))}</span>` : ""}
+            ${g.status === "unstarted" ? `<span class="gg-tag">○ ${E(t("gm2.s.unstarted"))}</span>` : ""}
+            ${g.status === "cancelled" ? `<span class="gg-tag">✕</span>` : ""}
           </div>
           ${g.desc ? `<div class="gg-desc">${E(g.desc)}</div>` : ""}
           <div class="gg-bar"><span style="width:${pct}%"></span></div>
           <div class="gg-card-tags">
-            <span class="gg-tag" style="color:${ggPrioColor(g.priority)}">PRI ${g.priority}</span>
-            <span class="gg-tag">${ggTypeIcon(g.type)} ${E(ggTypeLabel(g.type))}</span>
+            <span class="gg-tag" style="color:${pr.color}">${pr.icon} ${E(t("gm2.p." + pr.key))}</span>
+            <span class="gg-tag">${gmTypeIcon(g.type)} ${E(t(gmTypeLabel(g.type)))}</span>
+            ${cat ? `<span class="gg-tag" style="color:${E(cat.color)}">${E(cat.icon)} ${E(cat.name)}</span>` : ""}
             ${di ? `<span class="gg-tag${di.overdue && !isDone ? " warn" : ""}">📅 ${E(di.label)}</span>` : ""}
-            ${parts.tasks ? `<span class="gg-tag">✅ ${parts.taskDone}/${parts.tasks}</span>` : ""}
-            ${parts.habits ? `<span class="gg-tag">🌱 ${parts.habits}</span>` : ""}
-            ${parts.sessions ? `<span class="gg-tag">📚 ${parts.sessions}</span>` : ""}
-            ${missing && g.status === "active" ? `<span class="gg-tag" title="${E(t("goals2.linksMissing"))}">⛓ …</span>` : ""}
+            ${g.progressMode === "quantified" && g.targetValue != null ? `<span class="gg-tag">📈 ${E(+g.currentValue || 0) + (g.unit ? " " + E(g.unit) : "")} / ${E(g.targetValue)}</span>` : ""}
           </div>
+          ${nm && gmOpen(g) ? `<div class="gm-nextline">🚩 ${E(nm.title)}${nm.date ? " · " + E(nm.date.slice(8) + "/" + nm.date.slice(5, 7)) : ""}</div>` : ""}
+          ${!nm && na ? `<div class="gm-nextline">${na.status === "doing" ? "▶" : "→"} ${E(na.title)}</div>` : ""}
         </div>
         <div class="gg-acts">
-          <button class="gg-ib${isMain ? " on" : ""}" data-a="main" title="${isMain ? E(t("goals2.unsetMain")) : E(t("goals2.setMain"))}">${isMain ? "★" : "☆"}</button>
+          <button class="gg-ib${g.isPinned ? " on" : ""}" data-a="pin" title="⭐">${g.isPinned ? "★" : "☆"}</button>
           <button class="gg-ib" data-a="toggle" title="${isDone ? E(t("goals2.reopen")) : E(t("goals2.complete"))}">${isDone ? "↺" : "✓"}</button>
           <button class="gg-ib" data-a="edit" title="${E(t("common.edit"))}">✎</button>
           <button class="gg-ib danger" data-a="del" title="${E(t("common.delete"))}">🗑</button>
@@ -17509,186 +18295,526 @@ function renderGoals() {
   /* --- eventos --- */
   const newBtn = host.querySelector("#gg-new");
   if (newBtn) newBtn.onclick = () => window.openGoalForm();
-  host.querySelectorAll("[data-ggf]").forEach(b => b.onclick = () => { ggUI.filter = b.dataset.ggf; ggSaveUI(); renderGoals(); });
-  host.querySelectorAll("[data-ggd]").forEach(b => b.onclick = (e) => { e.stopPropagation(); openGoalDetail(b.dataset.ggd); });
+  const advBtn = host.querySelector("#gg-advance");
+  if (advBtn) advBtn.onclick = () => window.gmQuickAdvance();
+  const statsBtn = host.querySelector("#gg-stats");
+  if (statsBtn) statsBtn.onclick = () => window.openGoalStats();
+  host.querySelectorAll("[data-ggv]").forEach(b => b.onclick = () => { ggUI.view = b.dataset.ggv; ggSaveUI(); renderGoals(); });
+  host.querySelectorAll("[data-ggl]").forEach(b => b.onclick = () => { ggUI.list = b.dataset.ggl; ggSaveUI(); renderGoals(); });
   const sortSel = host.querySelector("#gg-sort");
   if (sortSel) sortSel.onchange = () => { ggUI.sort = sortSel.value; ggSaveUI(); renderGoals(); };
   host.querySelectorAll("[data-ggmain]").forEach(b => b.onclick = (e) => {
     e.stopPropagation();
     const id = b.dataset.ggmain;
-    const cur = state.profile.mainGoalId;
-    if (cur === id) { confirmDelete(t("goals2.confirmMainOff"), () => { ggSetMain(null); renderGoals(); toast(t("toast.saved")); }); }
+    if (state.profile.mainGoalId === id) { confirmDelete(t("goals2.confirmMainOff"), () => { ggSetMain(null); renderGoals(); toast(t("toast.saved")); }); }
     else { ggSetMain(id); renderGoals(); toast(t("goals2.mainOn")); }
   });
-  host.querySelectorAll(".gg-card").forEach(card => {
-    const g = state.goals.find(x => x.id === card.dataset.ggd);
+  // filtros avanzados
+  const advHost = host.querySelector("#gm-adv");
+  const selCat = advHost.querySelector('[data-gmf="cat"]');
+  selCat.innerHTML = `<option value="">${E(glL("Todas", "All"))}</option>` + goalCategories().map(c => `<option value="${c.id}">${E(c.icon)} ${E(c.name)}</option>`).join("");
+  selCat.value = adv.cat || "";
+  const selTag = advHost.querySelector('[data-gmf="tag"]');
+  selTag.innerHTML = `<option value="">${E(glL("Todas", "All"))}</option>` + [...new Set(all.flatMap(g => g.tags || []))].map(tg => `<option value="${E(tg)}">#${E(tg)}</option>`).join("");
+  selTag.value = adv.tag || "";
+  selCat.onchange = () => { ggUI.adv = ggUI.adv || {}; ggUI.adv.cat = selCat.value; ggSaveUI(); renderGoals(); };
+  selTag.onchange = () => { ggUI.adv = ggUI.adv || {}; ggUI.adv.tag = selTag.value; ggSaveUI(); renderGoals(); };
+  host.querySelectorAll("[data-gmfp]").forEach(b => b.onclick = () => { ggUI.adv = ggUI.adv || {}; ggUI.adv.prio = b.dataset.gmfp || ""; ggSaveUI(); renderGoals(); });
+  host.querySelectorAll("[data-gmft]").forEach(b => b.onclick = () => { ggUI.adv = ggUI.adv || {}; ggUI.adv.type = b.dataset.gmft || ""; ggSaveUI(); renderGoals(); });
+  const advClear = host.querySelector("[data-gmf-clear]");
+  if (advClear) advClear.onclick = () => { ggUI.adv = {}; gmAdvOpen = false; ggSaveUI(); renderGoals(); };
+  host.querySelectorAll(".gg-card, .gm-lrow, .gm-msrow, .gm-actrow").forEach(el => {
+    const g = state.goals.find(x => x.id === (el.dataset.ggd || ""));
     if (!g) return;
-    card.onclick = () => openGoalDetail(g.id);
-    card.querySelectorAll(".gg-ib").forEach(btn => btn.onclick = (e) => {
-      e.stopPropagation();
-      const a = btn.dataset.a;
-      if (a === "toggle") toggleGoalStatus(g.id, btn);
-      else if (a === "edit") window.openGoalForm(g.id);
-      else if (a === "main") {
-        const cur = state.profile.mainGoalId;
-        if (cur === g.id) confirmDelete(t("goals2.confirmMainOff"), () => { ggSetMain(null); renderGoals(); toast(t("toast.saved")); });
-        else { ggSetMain(g.id); renderGoals(); toast(t("goals2.mainOn")); }
-      } else if (a === "del") {
-        confirmDelete(t("goals2.confirmDelete"), () => {
-          state.tasks.forEach(xk => { if (xk.goalId === g.id) xk.goalId = null; });
-          state.habits.forEach(h => { if (h.goalId === g.id) h.goalId = null; });
-          state.learnings.forEach(l => { if (l.goalId === g.id) l.goalId = null; });
-          if (state.profile.mainGoalId === g.id) ggSetMain(null); // limpieza aditiva
-          deleteById("goals", g.id); saveState(); renderGoals(); toast(t("toast.deleted"));
-        });
-      }
-    });
+    if (el.classList.contains("gg-card") || el.classList.contains("gm-lrow")) {
+      el.onclick = () => openGoalDetail(g.id);
+      el.querySelectorAll(".gg-ib").forEach(btn => btn.onclick = (e) => {
+        e.stopPropagation();
+        const a = btn.dataset.a;
+        if (a === "toggle") toggleGoalStatus(g.id, btn);
+        else if (a === "edit") window.openGoalForm(g.id);
+        else if (a === "pin") { g.isPinned = !g.isPinned; g.updatedAt = Date.now(); saveState(); renderGoals(); }
+        else if (a === "del") {
+          confirmDelete(t("gm2.confirmDelete"), () => {
+            state.tasks.forEach(xk => { if (xk.goalId === g.id) xk.goalId = null; });
+            state.habits.forEach(h => { if (h.goalId === g.id) h.goalId = null; });
+            state.learnings.forEach(l => { if (l.goalId === g.id) l.goalId = null; });
+            state.knowledge.forEach(k => { if (k.goalId === g.id) k.goalId = null; });
+            state.links = state.links.filter(l => l.fromId !== g.id && l.toId !== g.id);
+            if (state.profile.mainGoalId === g.id) ggSetMain(null);
+            deleteById("goals", g.id); saveState(); renderGoals(); toast(t("toast.deleted"));
+          });
+        }
+      });
+    } else {
+      el.onclick = () => openGoalDetail(g.id);
+    }
   });
 }
 
-/* ---------- detalle de objetivo (overlay) ---------- */
 function openGoalDetail(id) {
   ggdId = id;
   renderGoalDetail();
   openOverlay("overlay-goaldetail");
 }
 let ggdId = null;
+/* ============================================================
+   METAS v19 · Detalle modular por pestañas
+   Resumen · Hitos · Tareas · Vínculos · Sesiones · Actividad
+   ============================================================ */
+let gmdTab = "resumen";
+let gmdMsEdit = null;   // hito en edición en línea
+
 function renderGoalDetail() {
   const g = state.goals.find(x => x.id === ggdId);
   const body = document.getElementById("ggd-body");
   const foot = document.getElementById("ggd-foot");
   if (!g || !body) { if (body) body.innerHTML = ""; return; }
+  gmNorm(g);
   const L = state.profile.locale === "en" ? "en" : "es";
   const E = (s) => escapeHtml(String(s ?? ""));
-  const pct = goalProgress(g);
-  const parts = goalProgressParts(g);
+  const today = todayStr();
+  const pct = gmProgress(g);
+  const pr = gmPrio(g.priority);
+  const cat = goalCategories().find(c => c.id === g.categoryId);
+  const di = ggDateInfo(g.date);
   const isDone = g.status === "completed";
   const isArch = g.status === "archived";
+  const isCanc = g.status === "cancelled";
+  const isPaused = g.status === "paused";
+  const isUnstarted = g.status === "unstarted";
   const isMain = ggMainGoal() && ggMainGoal().id === g.id;
-  const di = ggDateInfo(g.date);
-  const manual = g.progressMode === "manual";
-  const hybrid = g.progressMode === "hybrid";
+  const open = gmOpen(g);
   const fmtDate = (ts) => ts ? new Date(ts).toLocaleDateString(L === "en" ? "en-GB" : "es-ES") : "—";
-  const partRow = (icon, label, sub, val, score) => `
-    <div class="ggd-part">
-      <span class="ic">${icon}</span>
-      <div class="gg-grow">
-        <div class="t">${E(label)}</div>
-        <div class="s">${E(sub)}</div>
-        <div class="gg-bar"><span style="width:${Math.round((score || 0) * 100)}%"></span></div>
-      </div>
-      <span class="val">${score == null ? "—" : Math.round(score * 100) + "%"}</span>
-    </div>`;
-  const tasks = goalLinkedTasks(g).slice(0, 5);
-  const habits = goalLinkedHabits(g);
-  const sessions = goalLinkedSessions(g).slice(0, 5);
+  const nm = gmNextMilestone(g);
+  const na = gmNextAction(g);
 
   document.getElementById("ggd-title").textContent = g.title;
 
   body.innerHTML = `
-    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-      <span class="gg-tag${isDone ? "" : isArch ? "" : " gold"}">${ggTypeIcon(g.type)} ${E(ggTypeLabel(g.type))}</span>
-      <span class="gg-tag" style="color:${ggPrioColor(g.priority)}">⚡ PRI ${g.priority}</span>${(()=>{const c=goalCategories().find(c=>c.id===g.categoryId);return c?`<span class="gg-tag gg-category" style="color:${E(c.color||"var(--text-dim)")}">${E(c.icon||"🎯")} ${E(c.name)}</span>`:""})()}
-      ${isDone ? `<span class="gg-tag" style="color:var(--success)">✓ ${E(t("goals2.completed"))}</span>` : ""}
-      ${isArch ? `<span class="gg-tag">🗄 ${E(t("goals2.archived"))}</span>` : ""}
+    <div class="gm-chips">
+      <span class="gg-tag" style="color:${pr.color}">${pr.icon} ${E(t("gm2.p." + pr.key))}</span>
+      <span class="gg-tag">${gmTypeIcon(g.type)} ${E(t(gmTypeLabel(g.type)))}</span>
+      ${cat ? `<span class="gg-tag" style="color:${E(cat.color)}">${E(cat.icon || "🎯")} ${E(cat.name)}</span>` : ""}
+      <span class="gg-tag">${gmSt(g.status).icon} ${E(t("gm2.s." + g.status))}</span>
       ${isMain ? `<span class="gg-tag gold">★ ${E(t("goals2.main"))}</span>` : ""}
+      ${g.isPinned ? `<span class="gg-tag gold">⭐</span>` : ""}
+      ${di && open ? `<span class="gg-tag${di.overdue ? " warn" : ""}">📅 ${E(di.label)}</span>` : ""}
+      ${gmDueSoon(g, today) ? `<span class="gg-tag warn">⏳ ${E(t("gm2.dueSoon"))}</span>` : ""}
     </div>
-    ${g.desc ? `<p style="font-size:.8rem;color:var(--text-dim);margin:8px 0 0;line-height:1.4">${E(g.desc)}</p>` : ""}
-    ${(()=>{const cat=goalCategories().find(c=>c.id===g.categoryId);return (cat||g.startDate)?`<div class="gg-main-meta">${cat?`<span class="gg-tag gg-category" style="color:${E(cat.color||"#9ca3af")}">${E(cat.icon||"🎯")} ${E(cat.name)}</span>`:""}${g.startDate?`<span class="gg-tag">▶ Inicio ${E(g.startDate)}</span>`:""}</div>`:""})()}
-    <div class="ggd-grid">
-      <div class="ggd-cell"><div class="l">${E(t("goals2.targetDate"))}</div><div class="v">${di ? E(fmtDate(g.date)) + (isDone ? "" : ` · <span style="font-size:.68rem;color:${di.overdue ? "#f87171" : "var(--text-mute)"}">${E(di.label)}</span>`) : E(t("goals2.noDate"))}</div></div>
-      <div class="ggd-cell"><div class="l">${E(t("goals2.created"))}</div><div class="v">${E(fmtDate(g.createdAt))}</div></div>
-      <div class="ggd-cell"><div class="l">${E(t("goals2.mode"))}</div><div class="v">${manual ? E(t("goals2.manual")) : hybrid ? "Híbrido" : E(t("goals2.auto"))}</div></div>
-      <div class="ggd-cell"><div class="l">${E(t("goals2.weights"))}</div><div class="v">✅ ${GOAL_PROGRESS_WEIGHTS.task} · 🌱 ${GOAL_PROGRESS_WEIGHTS.habit} · 📚 ${GOAL_PROGRESS_WEIGHTS.session}</div></div>
+    ${g.desc ? `<p class="gm-desc">${E(g.desc)}</p>` : ""}
+    ${g.purpose ? `<div class="gm-purpose">🎯 ${E(g.purpose)}</div>` : ""}
+    <div class="tkd-tabs" id="gmd-tabs">
+      ${[["resumen", "📋"], ["hitos", "🚩"], ["tareas", "✅"], ["vinculos", "🔗"], ["sesiones", "⏱"], ["actividad", "🕘"]]
+        .map(([k, ic]) => `<button class="${gmdTab === k ? "on" : ""}" data-gmt="${k}">${ic} ${E(t("gm2.d.tabs." + k))}</button>`).join("")}
     </div>
-    ${(()=>{const days=Number(g.reminderDays)||0;const due=g.date?new Date(g.date+"T23:59:59").getTime():0;const overdue=due&&due<Date.now()&&!isDone;const start=g.startDate?new Date(g.startDate+"T00:00:00").getTime():0;const startFuture=start&&start>Date.now();return (days||due||start)?`<div class="ggd-reminder"><span class="ri">🔔</span><div><strong>Planificación y avisos</strong><div>${days?`Aviso de seguimiento cada ${days} día${days===1?"":"s"}.`:`Sin recordatorio periódico.`}${due?` ${overdue?`<span class="ggd-date-alert">Fecha límite superada.</span>`:`Fecha límite: ${E(fmtDate(due))}.`}`:""}${startFuture?` Inicio previsto: ${E(fmtDate(start))}.`:""}</div></div></div>`:""})()}
-    <div class="ggd-sec">${E(t("goals2.progress"))}</div>
-    <div class="ggd-prog">
-      <span class="pct">${pct}%</span>
-      <div class="pwrap">
-        <div class="gg-bar" style="height:8px"><span style="width:${pct}%"></span></div>
-        <div class="pmode">${manual ? E(t("goals2.manual")) + " · manualProgress" : hybrid ? "Automático + ajuste manual" : E(t("goals2.byLinks"))}</div>
+    <div id="gmd-body"></div>`;
+  body.querySelectorAll("[data-gmt]").forEach(b => b.onclick = () => { gmdTab = b.dataset.gmt; gmdMsEdit = null; renderGoalDetail(); });
+  const B = body.querySelector("#gmd-body");
+
+  /* ================= PESTAÑA: RESUMEN ================= */
+  if (gmdTab === "resumen") {
+    const parts = goalProgressParts(g);
+    const partRow = (icon, label, sub, score) => `
+      <div class="ggd-part">
+        <span class="ic">${icon}</span>
+        <div class="gg-grow">
+          <div class="t">${E(label)}</div>
+          <div class="s">${E(sub)}</div>
+          <div class="gg-bar"><span style="width:${Math.round((score || 0) * 100)}%"></span></div>
+        </div>
+        <span class="val">${score == null ? "—" : Math.round(score * 100) + "%"}</span>
+      </div>`;
+    const modeExtras = () => {
+      if (g.progressMode === "manual" || g.progressMode === "hybrid") {
+        return `<div class="field-inline" style="margin-top:8px">
+          <input id="gmd-pct" type="range" min="0" max="100" step="5" value="${pct}" style="flex:1">
+          <output id="gmd-pct-out">${pct}%</output>
+          <button class="tk-toolbtn on" id="gmd-pct-save">✓</button>
+        </div>`;
+      }
+      if (g.progressMode === "quantified") {
+        return `<div class="field-inline" style="margin-top:8px">
+          <input id="gmd-val" type="number" step="any" inputmode="decimal" value="${g.currentValue != null ? g.currentValue : ""}" placeholder="${E(t("gm2.f.currentV"))}" style="flex:1">
+          <span class="hint">${E(g.unit || "")}</span>
+          <button class="tk-toolbtn on" id="gmd-val-save">✓</button>
+        </div>
+        <div class="hint" style="margin-top:4px">${E(t("gm2.d.value"))}: ${E((+g.currentValue || 0) + (g.unit ? " " + g.unit : ""))} / ${E(g.targetValue)} · ${gmQuantPct(g)}%</div>`;
+      }
+      if (g.progressMode === "milestones") {
+        const ms = g.milestones;
+        return `<div class="hint" style="margin-top:4px">${E(t("gm2.ms.weighted").replace("{d}", ms.filter(m => m.done).length).replace("{t}", ms.length))} · ${gmWeightedPct(g)}%</div>`;
+      }
+      if (g.progressMode === "tasks") {
+        const tracked = g.trackedTaskIds.length;
+        return `<div class="hint" style="margin-top:4px">${E(t("gm2.tk.tracked").replace("{n}", tracked))} · ${gmTasksPct(g)}%</div>`;
+      }
+      return "";
+    };
+    B.innerHTML = `
+      <div class="ggd-prog">
+        ${ggRingHTML(pct, "r46", isDone)}
+        <div class="pwrap">
+          <div class="gg-bar" style="height:8px"><span style="width:${Math.min(100, pct)}%"></span></div>
+          <div class="pmode">${E(t(gmModeLabel(g)))}</div>
+        </div>
+        <span class="pct">${pct}%</span>
       </div>
-    </div>
-    ${!manual ? `
-    <div class="ggd-sec">${E(t("goals2.parts"))}</div>
-    ${partRow("✅", t("goals2.taskPart"), `${parts.taskDone}/${parts.tasks}`, null, parts.taskScore)}
-    ${partRow("🌱", t("goals2.habitPart"), habits.map(h => `${h.emoji || "🌱"} ${h.name}`).slice(0, 2).join(" · ") || "—", null, parts.habitScore)}
-    ${partRow("📚", t("goals2.sessionPart"), `${parts.sessionMinutes} min`, null, parts.sessionScore)}
-    ` : ""}
-    <div class="ggd-sec">${E(t("goals2.linked"))}</div>
-    <div class="ggd-links">
-      ${tasks.length ? tasks.map(tk => `
-        <div class="ggd-item clickable" data-task="${tk.id}">
-          <span class="st${tk.status === "done" ? " done" : ""}">${tk.status === "done" ? "✓" : "○"}</span>
-          <span class="nm">${E(tk.title)}</span>
-          <span class="mini">PRI ${tk.prio}</span>
-        </div>`).join("") : `<div class="ggd-empty">${glL("Sin tareas vinculadas", "No linked tasks")}</div>`}
-      ${habits.length ? habits.map(h => `
-        <div class="ggd-item">
-          <span class="st">${E(h.emoji || "🌱")}</span>
-          <span class="nm">${E(h.name)}</span>
-          <span class="mini">${Math.round(habitAdherence(h) * 100)}%</span>
-        </div>`).join("") : `<div class="ggd-empty">${glL("Sin hábitos vinculados", "No linked habits")}</div>`}
-      ${sessions.length ? sessions.map(l => `
-        <div class="ggd-item">
-          <span class="st">📚</span>
-          <span class="nm">${E(l.subject)}</span>
-          <span class="mini">${l.minutes}′</span>
-        </div>`).join("") : `<div class="ggd-empty">${glL("Sin sesiones de aprendizaje", "No learning sessions")}</div>`}
-    </div>`;
+      ${modeExtras()}
+      <div class="ggd-grid">
+        <div class="ggd-cell"><div class="l">${E(t("goals2.targetDate"))}</div><div class="v">${di ? E(fmtDate(g.date)) + (open ? ` · <span style="font-size:.68rem;color:${di.overdue ? "#f87171" : "var(--text-mute)"}">${E(di.label)}</span>` : "") : E(t("goals2.noDate"))}</div></div>
+        <div class="ggd-cell"><div class="l">${E(t("goals2.created"))}</div><div class="v">${E(fmtDate(g.createdAt))}</div></div>
+        ${g.startDate ? `<div class="ggd-cell"><div class="l">${E(t("goalform.startDate"))}</div><div class="v">${E(g.startDate)}</div></div>` : ""}
+        ${g.completedAt ? `<div class="ggd-cell"><div class="l">${E(t("gm2.s.completed"))}</div><div class="v">${E(fmtDate(g.completedAt))}</div></div>` : ""}
+        <div class="ggd-cell"><div class="l">${E(t("gm2.sn.total"))}</div><div class="v">${E(tkFmtDur(gmTimeSpent(g)))}</div></div>
+      </div>
+      ${nm && open ? `<div class="gm-nextline big">🚩 ${E(t("gm2.d.nextMs"))}: <b>${E(nm.title)}</b>${nm.date ? " · " + E(nm.date) : ""}</div>` : ""}
+      ${na && open ? `<div class="gm-nextline big">${na.status === "doing" ? "▶" : "→"} ${E(t("gm2.d.nextAction"))}: <b>${E(na.title)}</b></div>` : ""}
+      ${g.type === "outcome" && g.resultCriteria ? `<div class="gm-purpose">🏁 ${E(t("gm2.f.criteria"))}: ${E(g.resultCriteria)}</div>` : ""}
+      ${g.progressMode === "auto" || g.progressMode === "hybrid" ? `
+      <div class="ggd-sec">${E(t("goals2.parts"))}</div>
+      ${partRow("✅", t("goals2.taskPart"), `${parts.taskDone}/${parts.tasks}`, parts.taskScore)}
+      ${partRow("🌱", t("goals2.habitPart"), goalLinkedHabits(g).map(h => (h.emoji || "🌱") + " " + h.name).slice(0, 2).join(" · ") || "—", parts.habitScore)}
+      ${partRow("📚", t("goals2.sessionPart"), `${parts.sessionMinutes} min`, parts.sessionScore)}
+      ` : ""}
+      ${(Number(g.reminderDays) || 0) ? `<div class="ggd-reminder"><span class="ri">🔔</span><div>${E(glL("Aviso de seguimiento cada", "Tracking reminder every"))} ${g.reminderDays} ${E(t("goals2.days"))}.</div></div>` : ""}`;
+    const pctInp = B.querySelector("#gmd-pct");
+    if (pctInp) {
+      pctInp.oninput = () => B.querySelector("#gmd-pct-out").textContent = pctInp.value + "%";
+      B.querySelector("#gmd-pct-save").onclick = () => { gmSetProgress(g, +pctInp.value || 0); toast(t("toast.saved")); renderGoalDetail(); };
+    }
+    const valInp = B.querySelector("#gmd-val");
+    if (valInp) valInp.parentNode.querySelector("#gmd-val-save").onclick = () => {
+      gmSetValue(g, +valInp.value || 0);
+      toast(t("toast.saved")); renderGoalDetail(); renderGoals();
+    };
+  }
 
+  /* ================= PESTAÑA: HITOS ================= */
+  else if (gmdTab === "hitos") {
+    const ms = g.milestones;
+    B.innerHTML = `
+      <div class="gm-ms-progress">
+        <div class="gg-bar" style="height:8px"><span style="width:${gmWeightedPct(g)}%"></span></div>
+        <span class="hint">${E(t("gm2.ms.weighted").replace("{d}", ms.filter(m => m.done).length).replace("{t}", ms.length))} · ${gmWeightedPct(g)}%</span>
+      </div>
+      ${ms.map((m, i) => {
+        const editing = gmdMsEdit === m.id;
+        const doneN = (m.taskIds || []).filter(id => { const tk = state.tasks.find(x => x.id === id); return tk && tk.status === "done"; }).length;
+        if (editing) return `
+          <div class="gm-ms-edit">
+            <input class="gm-ms-t" id="gme-title" value="${E(m.title)}" placeholder="${E(t("gm2.f.msPh"))}">
+            <input class="gm-ms-d" id="gme-date" type="date" value="${m.date || ""}">
+            <input class="gm-ms-w" id="gme-weight" type="number" min="1" step="1" value="${m.weight || 1}" title="${E(t("gm2.f.weight"))}">
+            <button class="tk-toolbtn on" id="gme-save">✓</button>
+            <button class="tk-toolbtn" id="gme-cancel">✕</button>
+          </div>`;
+        return `
+          <div class="gm-msrow2${m.done ? " done" : ""}">
+            <button class="tk-checkbtn${m.done ? " on" : ""}" data-gms-t="${E(m.id)}">${m.done ? "✓" : ""}</button>
+            <div class="gm-msgrow">
+              <div class="gm-mstitle">${E(m.title)}</div>
+              <div class="gm-msmeta">
+                ${m.date ? `<span class="gg-tag${m.date < today && !m.done ? " warn" : ""}">📅 ${E(m.date)}</span>` : ""}
+                ${m.weight > 1 ? `<span class="gg-tag">⚖ ${m.weight}</span>` : ""}
+                ${(m.taskIds || []).length ? `<span class="gg-tag">✅ ${doneN}/${m.taskIds.length}</span>` : ""}
+                ${m.done && m.doneAt ? `<span class="gg-tag">✓ ${E(fmtDate(m.doneAt))}</span>` : ""}
+              </div>
+            </div>
+            <button class="tk-act sm" data-gms-tasks="${E(m.id)}" title="✅">◧</button>
+            <button class="tk-act sm" data-gms-up="${E(m.id)}" title="${E(t("tk2.d.moveSub") || "Subir")}">↑</button>
+            <button class="tk-act sm" data-gms-edit="${E(m.id)}">✎</button>
+            <button class="tk-act sm danger" data-gms-del="${E(m.id)}">🗑</button>
+          </div>`;
+      }).join("") || `<div class="hint" style="padding:10px 0">${E(t("gm2.ms.empty"))}</div>`}
+      <div class="tkd-subadd">
+        <input type="text" id="gms-new" placeholder="${E(t("gm2.f.msPh"))}">
+        <button class="btn" id="gms-add">＋</button>
+      </div>`;
+    B.querySelectorAll("[data-gms-t]").forEach(b => b.onclick = () => { gmMilestoneToggle(g, b.dataset.gmsT); renderGoalDetail(); renderGoals(); });
+    B.querySelectorAll("[data-gms-edit]").forEach(b => b.onclick = () => { gmdMsEdit = b.dataset.gmsEdit; renderGoalDetail(); });
+    B.querySelectorAll("[data-gms-del]").forEach(b => b.onclick = () => {
+      const m = g.milestones.find(x => x.id === b.dataset.gmsDel);
+      FK.confirmDeleteCtx({
+        message: t("tk2.confirmDelete") || "¿Eliminar?",
+        item: m ? m.title : "",
+        onOk: () => { g.milestones = g.milestones.filter(x => x.id !== b.dataset.gmsDel); g.updatedAt = Date.now(); saveState(); renderGoalDetail(); renderGoals(); },
+      });
+    });
+    B.querySelectorAll("[data-gms-up]").forEach(b => b.onclick = () => {
+      const i = g.milestones.findIndex(x => x.id === b.dataset.gmsUp);
+      if (i > 0) { const tmp = g.milestones[i - 1]; g.milestones[i - 1] = g.milestones[i]; g.milestones[i] = tmp; g.updatedAt = Date.now(); saveState(); renderGoalDetail(); }
+    });
+    B.querySelectorAll("[data-gms-tasks]").forEach(b => b.onclick = (e) => {
+      const m = g.milestones.find(x => x.id === b.dataset.gmsTasks);
+      const linked = goalLinkedTasks(g);
+      if (!linked.length) { toast(glL("Vincula tareas primero en la pestaña Tareas", "Link tasks first in the Tasks tab")); return; }
+      tkQuickMenu(e.currentTarget, linked.map(tk => ({
+        icon: (m.taskIds || []).includes(tk.id) ? "🔗" : "○",
+        label: tk.title.slice(0, 28),
+        onPick: () => {
+          m.taskIds = m.taskIds || [];
+          m.taskIds = m.taskIds.includes(tk.id) ? m.taskIds.filter(x => x !== tk.id) : m.taskIds.concat([tk.id]);
+          g.updatedAt = Date.now(); saveState(); renderGoalDetail();
+        },
+      })));
+    });
+    const gmeSave = B.querySelector("#gme-save");
+    if (gmeSave) {
+      gmeSave.onclick = () => {
+        const m = g.milestones.find(x => x.id === gmdMsEdit);
+        if (!m) return;
+        const title = B.querySelector("#gme-title").value.trim();
+        if (title) m.title = title;
+        m.date = B.querySelector("#gme-date").value || null;
+        m.weight = Math.max(1, +B.querySelector("#gme-weight").value || 1);
+        g.updatedAt = Date.now(); gmdMsEdit = null; saveState(); renderGoalDetail(); renderGoals();
+      };
+      B.querySelector("#gme-cancel").onclick = () => { gmdMsEdit = null; renderGoalDetail(); };
+    }
+    B.querySelector("#gms-add").onclick = () => {
+      const v = B.querySelector("#gms-new").value.trim();
+      if (!v) return;
+      g.milestones.push({ id: uid(), title: v, desc: "", date: null, weight: 1, done: false, doneAt: null, note: "", taskIds: [] });
+      if (g.type === "milestones" && g.progressMode === "auto") g.progressMode = "milestones";
+      g.updatedAt = Date.now(); gmAutoStart(g); saveState(); renderGoalDetail(); renderGoals();
+    };
+  }
+
+  /* ================= PESTAÑA: TAREAS ================= */
+  else if (gmdTab === "tareas") {
+    const tasks = goalLinkedTasks(g).sort((a, b) => (a.prio ?? 3) - (b.prio ?? 3) || (a.date || "9999").localeCompare(b.date || "9999"));
+    const candidates = state.tasks.filter(tk => !tk.parentId && tkOpen(tk) && tk.goalId !== g.id);
+    B.innerHTML = `
+      <div class="gm-tabhead">
+        <span class="hint">${E(t("gm2.tk.tracked").replace("{n}", g.trackedTaskIds.length))}</span>
+        <div class="gm-tabhead-acts">
+          <button class="tk-toolbtn" id="gmd-tk-new">＋ ${E(t("gm2.tk.create"))}</button>
+        </div>
+      </div>
+      ${tasks.length ? tasks.map(tk => {
+        const tracked = g.trackedTaskIds.includes(tk.id);
+        return `
+        <div class="gm-tkrow${tk.status === "done" ? " done" : ""}">
+          <button class="tk-checkbtn${tk.status === "done" ? " on" : ""}" data-tk-t="${E(tk.id)}">${tk.status === "done" ? "✓" : ""}</button>
+          <span class="gm-tkt" data-tk-o="${E(tk.id)}">${E(tk.title)}</span>
+          ${tk.date ? `<span class="gg-tag${tk.date < today && tkOpen(tk) ? " warn" : ""}">📅 ${E(tk.date.slice(5))}</span>` : ""}
+          ${tk.prio === 1 || tk.prio === 2 ? `<span class="gg-tag p${tk.prio}">${tkPrio(tk.prio).icon}</span>` : ""}
+          ${tk.status === "doing" ? `<span class="gg-tag">▶</span>` : tk.status === "waiting" ? `<span class="gg-tag">⏸</span>` : ""}
+          <button class="tk-act sm${tracked ? " run" : ""}" data-tk-tr="${E(tk.id)}" title="${E(t("gm2.tk.track"))}">∑</button>
+          <button class="tk-act sm danger" data-tk-u="${E(tk.id)}" title="${E(t("gm2.tk.unlink"))}">⛓✕</button>
+        </div>`;
+      }).join("") : `<div class="hint" style="padding:8px 0">${E(t("gm2.tk.empty"))}</div>`}
+      <div class="gm-linkform">
+        <select id="gmd-tk-pick" class="input-fit"><option value="">＋ ${E(t("gm2.tk.link"))}…</option>
+          ${candidates.slice(0, 40).map(tk => `<option value="${E(tk.id)}">${E(tk.title.slice(0, 40))}</option>`).join("")}
+        </select>
+        <button class="tk-toolbtn on" id="gmd-tk-link">✓</button>
+      </div>`;
+    B.querySelector("#gmd-tk-new").onclick = () => { closeOverlay("overlay-goaldetail"); window.openTaskForm(null, { goalId: g.id }); };
+    B.querySelectorAll("[data-tk-t]").forEach(b => b.onclick = async () => {
+      const tk = state.tasks.find(x => x.id === b.dataset.tkT);
+      if (tk) { await toggleTask(tk.id, b); renderGoalDetail(); }
+    });
+    B.querySelectorAll("[data-tk-o]").forEach(el => el.onclick = () => { closeOverlay("overlay-goaldetail"); window.openTaskDetail(el.dataset.tkO); });
+    B.querySelectorAll("[data-tk-u]").forEach(b => b.onclick = () => {
+      const tk = state.tasks.find(x => x.id === b.dataset.tkU);
+      if (tk) { tk.goalId = null; g.trackedTaskIds = g.trackedTaskIds.filter(id => id !== tk.id); g.milestones.forEach(m => { m.taskIds = (m.taskIds || []).filter(id => id !== tk.id); }); saveState(); renderGoalDetail(); }
+    });
+    B.querySelectorAll("[data-tk-tr]").forEach(b => b.onclick = () => {
+      const id = b.dataset.tkTr;
+      g.trackedTaskIds = g.trackedTaskIds.includes(id) ? g.trackedTaskIds.filter(x => x !== id) : g.trackedTaskIds.concat([id]);
+      saveState(); renderGoalDetail();
+    });
+    B.querySelector("#gmd-tk-link").onclick = () => {
+      const sel = B.querySelector("#gmd-tk-pick");
+      const tk = state.tasks.find(x => x.id === sel.value);
+      if (tk) { tk.goalId = g.id; saveState(); renderGoalDetail(); }
+    };
+  }
+
+  /* ================= PESTAÑA: VÍNCULOS ================= */
+  else if (gmdTab === "vinculos") {
+    const habits = goalLinkedHabits(g);
+    const hobbies = (state.hobbies || []).filter(h => (g.hobbyIds || []).includes(h.id));
+    const notes = gmLinkedNotes(g);
+    const diary = gmLinkedDiary(g).slice().reverse().slice(0, 8);
+    const journalCands = state.journal.filter(j => !diary.some(x => x.id === j.id)).slice(-12).reverse();
+    const noteCands = state.knowledge.filter(k => k.goalId !== g.id).slice(0, 20);
+    B.innerHTML = `
+      <div class="gm-sec-h">🌱 ${E(t("goalform.habits"))}</div>
+      ${habits.map(h => `
+        <div class="gm-tkrow">
+          <span>${E(h.emoji || "🌱")}</span>
+          <span class="gm-tkt">${E(h.name)}</span>
+          <span class="gg-tag">${Math.round(habitAdherence(h) * 100)}%</span>
+          <button class="tk-act sm" data-gm-h-o="${E(h.id)}" title="${E(glL("Ver hábito", "View habit"))}">→</button>
+          <button class="tk-act sm danger" data-gm-h-u="${E(h.id)}" title="${E(t("gm2.tk.unlink"))}">⛓✕</button>
+        </div>`).join("") || `<div class="hint">${E(t("gm2.hb.empty"))}</div>`}
+      <button class="tk-toolbtn" id="gmd-hb-new" style="margin:6px 0 12px">${E(t("gm2.hb.create"))}</button>
+      <div class="gm-sec-h">⭐ ${E(t("gm2.f.hobbies"))}</div>
+      ${hobbies.length ? hobbies.map(h => `
+        <div class="gm-tkrow">
+          <span>${E(h.icon || "⭐")}</span>
+          <span class="gm-tkt">${E(h.name)}</span>
+          <button class="tk-act sm" data-gm-ho-o="${E(h.id)}">→</button>
+          <button class="tk-act sm danger" data-gm-ho-u="${E(h.id)}">⛓✕</button>
+        </div>`).join("") : `<div class="hint">${E(t("gm2.ho.empty"))}</div>`}
+      <div class="gm-linkform">
+        <select id="gmd-ho-pick" class="input-fit"><option value="">＋ ${E(glL("Vincular hobby", "Link hobby"))}…</option>
+          ${(state.hobbies || []).filter(h => h.status !== "archived" && !(g.hobbyIds || []).includes(h.id)).map(h => `<option value="${E(h.id)}">${E((h.icon || "⭐") + " " + h.name)}</option>`).join("")}
+        </select>
+        <button class="tk-toolbtn on" id="gmd-ho-link">✓</button>
+      </div>
+      <div class="gm-sec-h">📝 ${E(glL("Notas", "Notes"))}</div>
+      ${notes.map(k => `
+        <div class="gm-tkrow">
+          <span>📝</span>
+          <span class="gm-tkt" data-gm-n-o="${E(k.id)}">${E(k.title)}</span>
+          <button class="tk-act sm danger" data-gm-n-u="${E(k.id)}">⛓✕</button>
+        </div>`).join("") || `<div class="hint">${E(t("gm2.no.empty"))}</div>`}
+      <div class="gm-linkform">
+        <select id="gmd-n-pick" class="input-fit"><option value="">＋ ${E(t("gm2.tk.link"))}…</option>
+          ${noteCands.map(k => `<option value="${E(k.id)}">${E(k.title.slice(0, 40))}</option>`).join("")}
+        </select>
+        <button class="tk-toolbtn on" id="gmd-n-link">✓</button>
+        <button class="tk-toolbtn" id="gmd-n-new">＋ ${E(t("gm2.no.create"))}</button>
+      </div>
+      <div class="gm-sec-h">📖 ${E(glL("Diario", "Journal"))}</div>
+      ${diary.map(j => `
+        <div class="gm-tkrow">
+          <span class="hint">${E((j.date || "").slice(5))}</span>
+          <span class="gm-tkt">${E((j.text || "").slice(0, 46))}${(j.text || "").length > 46 ? "…" : ""}</span>
+          <button class="tk-act sm danger" data-gm-j-u="${E(j.id)}">⛓✕</button>
+        </div>`).join("") || `<div class="hint">${E(t("gm2.dl.empty"))}</div>`}
+      <div class="gm-linkform">
+        <select id="gmd-j-pick" class="input-fit"><option value="">＋ ${E(t("gm2.dl.link"))}…</option>
+          ${journalCands.map(j => `<option value="${E(j.id)}">${E((j.date || "") + " · " + (j.text || "").slice(0, 24))}</option>`).join("")}
+        </select>
+        <button class="tk-toolbtn on" id="gmd-j-link">✓</button>
+      </div>`;
+    B.querySelector("#gmd-hb-new").onclick = () => { closeOverlay("overlay-goaldetail"); window.openHabitForm(null, { goalId: g.id }); };
+    B.querySelectorAll("[data-gm-h-o]").forEach(b => b.onclick = () => { closeOverlay("overlay-goaldetail"); navTo("habits"); H2UI.openDetail(state.habits.find(h => h.id === b.dataset.gmHO)); });
+    B.querySelectorAll("[data-gm-h-u]").forEach(b => b.onclick = () => { const h = state.habits.find(x => x.id === b.dataset.gmHu); if (h) { h.goalId = null; saveState(); renderGoalDetail(); } });
+    B.querySelectorAll("[data-gm-ho-o]").forEach(b => b.onclick = () => { closeOverlay("overlay-goaldetail"); navTo("hobbies"); openHobby(b.dataset.gmHoO); });
+    B.querySelectorAll("[data-gm-ho-u]").forEach(b => b.onclick = () => { g.hobbyIds = g.hobbyIds.filter(id => id !== b.dataset.gmHoU); saveState(); renderGoalDetail(); });
+    B.querySelector("#gmd-ho-link").onclick = () => {
+      const sel = B.querySelector("#gmd-ho-pick");
+      if (sel.value) { g.hobbyIds = g.hobbyIds.concat([sel.value]); saveState(); renderGoalDetail(); }
+    };
+    B.querySelectorAll("[data-gm-n-o]").forEach(el => el.onclick = () => { closeOverlay("overlay-goaldetail"); navTo("knowledge"); window.openKnowledgeForm(el.dataset.gmNo); });
+    B.querySelectorAll("[data-gm-n-u]").forEach(b => b.onclick = () => { const k = state.knowledge.find(x => x.id === b.dataset.gmNu); if (k) { k.goalId = null; saveState(); renderGoalDetail(); } });
+    B.querySelector("#gmd-n-link").onclick = () => {
+      const sel = B.querySelector("#gmd-n-pick");
+      const k = state.knowledge.find(x => x.id === sel.value);
+      if (k) { k.goalId = g.id; saveState(); renderGoalDetail(); }
+    };
+    B.querySelector("#gmd-n-new").onclick = () => { closeOverlay("overlay-goaldetail"); window.openKnowledgeForm(null, { goalId: g.id }); };
+    B.querySelector("#gmd-j-link").onclick = () => {
+      const sel = B.querySelector("#gmd-j-pick");
+      if (sel.value) { gmLinkDiary(g, sel.value); renderGoalDetail(); }
+    };
+    B.querySelectorAll("[data-gm-j-u]").forEach(b => b.onclick = () => { gmUnlinkDiary(g, b.dataset.gmJu); renderGoalDetail(); });
+  }
+
+  /* ================= PESTAÑA: SESIONES ================= */
+  else if (gmdTab === "sesiones") {
+    const sessions = goalLinkedSessions(g).slice().reverse();
+    const learnMin = sessions.reduce((s, l) => s + (+l.minutes || 0), 0);
+    const taskTime = goalLinkedTasks(g).reduce((s, tk) => s + tkTimeSpent(tk), 0);
+    B.innerHTML = `
+      <div class="tkd-kpis">
+        <div><label>${E(t("gm2.sn.total"))}</label><b>${E(tkFmtDur(gmTimeSpent(g)))}</b></div>
+        <div><label>📚</label><b>${E(tkFmtDur(learnMin))}</b></div>
+        <div><label>✅</label><b>${E(tkFmtDur(taskTime))}</b></div>
+        <div><label>${E(glL("Sesiones", "Sessions"))}</label><b>${sessions.length}</b></div>
+      </div>
+      <button class="tk-toolbtn on" id="gmd-sn-new" style="margin:4px 0 10px">${E(t("gm2.sn.start"))}</button>
+      ${sessions.length ? sessions.slice(0, 12).map(l => `
+        <div class="tkd-log">
+          <span>📚 ${E(l.subject)}</span>
+          <span class="hint">${E(l.date || "")}${l.focusLevel ? " · " + "🔥".repeat(Math.min(5, l.focusLevel)) : ""}</span>
+          <b>${l.minutes}′</b>
+        </div>`).join("") : `<div class="hint">${E(t("gm2.sn.empty"))}</div>`}`;
+    B.querySelector("#gmd-sn-new").onclick = () => { closeOverlay("overlay-goaldetail"); window.openLearningForm(null, { goalId: g.id, subject: g.title }); };
+  }
+
+  /* ================= PESTAÑA: ACTIVIDAD ================= */
+  else {
+    const acts = gmActivity(g, 25);
+    const srcIcon = { manual: "🎚", value: "📈", milestone: "🚩", review: "📝", status: "🔄", task: "✅" };
+    B.innerHTML = `
+      <div class="gm-sec-h">📝 ${E(t("gm2.rv.add"))}</div>
+      <div class="gm-rvform">
+        <textarea id="rv-wins" rows="1" placeholder="${E(t("gm2.rv.wins"))}"></textarea>
+        <textarea id="rv-blockers" rows="1" placeholder="${E(t("gm2.rv.blockers"))}"></textarea>
+        <textarea id="rv-next" rows="1" placeholder="${E(t("gm2.rv.next"))}"></textarea>
+        <button class="btn full" id="rv-save">📝 ${E(t("gm2.rv.add"))}</button>
+      </div>
+      ${(g.reviews || []).length ? `
+      <div class="gm-sec-h">🔁 ${E(glL("Revisiones", "Reviews"))} · ${g.reviews.length}</div>
+      ${g.reviews.slice().reverse().map(r => `
+        <div class="tkd-log">
+          <span>📝 ${E(r.date)}</span>
+          <span class="hint">${E((r.next || r.wins || "").slice(0, 40))}</span>
+          <b>${r.pct}%</b>
+        </div>`).join("")}` : ""}
+      <div class="gm-sec-h">🕘 ${E(t("gm2.recent"))}</div>
+      ${acts.length ? acts.map(a => `
+        <div class="tkd-log">
+          <span>${srcIcon[a.source] || "•"} ${E((a.note || t("gm2.ac.source." + (["manual", "value", "milestone", "review", "task"].includes(a.source) ? a.source : "status"))).slice(0, 36))}</span>
+          <span class="hint">${E(new Date(a.ts).toLocaleString())}</span>
+          ${a.pct != null ? `<b>${a.pct}%</b>` : ""}
+        </div>`).join("") : `<div class="hint">${E(t("gm2.ac.empty"))}</div>`}`;
+    B.querySelector("#rv-save").onclick = () => {
+      gmAddReview(g, {
+        wins: B.querySelector("#rv-wins").value.trim(),
+        blockers: B.querySelector("#rv-blockers").value.trim(),
+        next: B.querySelector("#rv-next").value.trim(),
+      });
+      toast(t("toast.saved")); renderGoalDetail(); renderGoals();
+    };
+  }
+
+  /* ---------- pie de acciones ---------- */
   foot.innerHTML = `
-    ${g.status === "active" ? `<button class="gg-act gold" id="ggd-toggle">✓ ${E(t("goals2.complete"))}</button>` : `<button class="gg-act" id="ggd-toggle">↺ ${E(t("goals2.reopen"))}</button>`}
-    ${!isArch ? `<button class="gg-act" id="ggd-archive">🗄 ${E(t("goals2.archive"))}</button>` : `<button class="gg-act" id="ggd-archive">📦 ${E(t("goals2.restore"))}</button>`}
+    ${open ? (isUnstarted
+        ? `<button class="gg-act gold" id="ggd-toggle">▶ ${E(t("gm2.d.start"))}</button>`
+        : isPaused
+          ? `<button class="gg-act gold" id="ggd-toggle">▶ ${E(t("gm2.d.resume"))}</button>`
+          : `<button class="gg-act gold" id="ggd-toggle">✓ ${E(t("gm2.d.complete"))}</button>`)
+      : `<button class="gg-act" id="ggd-toggle">↩ ${E(t(isArch || isCanc ? "gm2.d.restore" : "gm2.d.reopen"))}</button>`}
     <button class="gg-act" id="ggd-main">${isMain ? "★ " + E(t("goals2.unsetMain")) : "☆ " + E(t("goals2.setMain"))}</button>
+    <button class="gg-act" id="ggd-pin">${g.isPinned ? "⭐" : "☆"} ${E(glL("Prioritaria", "Priority"))}</button>
+    ${!isArch ? `<button class="gg-act" id="ggd-archive">🗄 ${E(t("goals2.archive"))}</button>` : `<button class="gg-act" id="ggd-archive">📦 ${E(t("goals2.restore"))}</button>`}
     <button class="gg-act" id="ggd-edit">✎ ${E(t("common.edit"))}</button>
-    <button class="gg-act" id="ggd-links">⛓ ${E(t("goals2.manageLinks"))}</button>
-    <button class="gg-act" id="ggd-addtask">＋ ${E(glL("Tarea", "Task"))}</button>
+    ${open && !isUnstarted ? `<button class="gg-act" id="ggd-cancel">🚫 ${E(glL("Cancelar", "Cancel"))}</button>` : ""}
     <button class="gg-act danger" id="ggd-del">🗑 ${E(t("common.delete"))}</button>`;
-
-  body.querySelectorAll("[data-task]").forEach(el => el.onclick = () => { closeOverlay("overlay-goaldetail"); window.openTaskForm(el.dataset.task); });
-  const gAddTask = document.getElementById("ggd-addtask");
-  if (gAddTask) gAddTask.onclick = () => { closeOverlay("overlay-goaldetail"); window.openTaskForm(null, { goalId: g.id }); };
-  const rerender = () => { renderGoals(); renderGoalDetail(); };
   foot.querySelector("#ggd-toggle").onclick = async () => { await toggleGoalStatus(g.id, foot.querySelector("#ggd-toggle")); renderGoalDetail(); };
-  foot.querySelector("#ggd-archive").onclick = () => { ggArchive(g.id, !isArch); toast(t("toast.saved")); rerender(); };
   foot.querySelector("#ggd-main").onclick = () => {
-    if (isMain) ggSetMain(null); else ggSetMain(g.id);
-    toast(isMain ? t("toast.saved") : t("goals2.mainOn"));
-    rerender();
+    if (state.profile.mainGoalId === g.id) confirmDelete(t("goals2.confirmMainOff"), () => { ggSetMain(null); renderGoalDetail(); renderGoals(); toast(t("toast.saved")); });
+    else { ggSetMain(g.id); renderGoalDetail(); renderGoals(); toast(t("goals2.mainOn")); }
   };
+  foot.querySelector("#ggd-pin").onclick = () => { g.isPinned = !g.isPinned; g.updatedAt = Date.now(); saveState(); renderGoalDetail(); renderGoals(); };
+  foot.querySelector("#ggd-archive").onclick = () => { gmSetStatus(g, isArch ? (g.completedAt ? "completed" : "active") : "archived"); renderGoalDetail(); renderGoals(); };
   foot.querySelector("#ggd-edit").onclick = () => { closeOverlay("overlay-goaldetail"); window.openGoalForm(g.id); };
-  foot.querySelector("#ggd-links").onclick = () => {
-    closeOverlay("overlay-goaldetail"); window.openGoalForm(g.id);
-    setTimeout(() => { const box = document.getElementById("g-links"); if (box) box.scrollIntoView({ behavior: "smooth", block: "center" }); }, 120);
-  };
+  const cancelBtn = foot.querySelector("#ggd-cancel");
+  if (cancelBtn) cancelBtn.onclick = () => { gmSetStatus(g, "cancelled"); renderGoalDetail(); renderGoals(); };
   foot.querySelector("#ggd-del").onclick = () => {
-    confirmDelete(t("goals2.confirmDelete"), () => {
+    confirmDelete(t("gm2.confirmDelete"), () => {
       state.tasks.forEach(xk => { if (xk.goalId === g.id) xk.goalId = null; });
       state.habits.forEach(h => { if (h.goalId === g.id) h.goalId = null; });
       state.learnings.forEach(l => { if (l.goalId === g.id) l.goalId = null; });
+      state.knowledge.forEach(k => { if (k.goalId === g.id) k.goalId = null; });
+      state.links = state.links.filter(l => l.fromId !== g.id && l.toId !== g.id);
       if (state.profile.mainGoalId === g.id) ggSetMain(null);
-      deleteById("goals", g.id); saveState(); closeOverlay("overlay-goaldetail"); renderGoals(); toast(t("toast.deleted"));
+      deleteById("goals", g.id); saveState();
+      closeOverlay("overlay-goaldetail"); renderGoals(); toast(t("toast.deleted"));
     });
   };
-  // el toggle cambia el estado async (recompensas): refrescar al cerrar el detalle
-  const x = document.querySelector("#overlay-goaldetail [data-close]");
-  if (x && !x.dataset.ggwire) { x.dataset.ggwire = "1"; x.addEventListener("click", () => setTimeout(renderGoals, 60)); }
 }
 
-async function toggleGoalStatus(id, originEl) {
-  const g = state.goals.find(x => x.id === id);
-  if (!g) return;
-  const wasCompleted = g.status === "completed";
-  g.status = wasCompleted ? "active" : "completed";
-  saveState();
-  if (!wasCompleted && state.gameSettings.gameEnabled) {
-    const r = emitGameEvent("GOAL_COMPLETED", { entityId: g.id });
-    await presentRewards(r, originEl);
-  }
-  renderGoals(); toast(t("toast.saved"));
-}
+
 
 /* ---------- TASKS ---------- */
 /* ============================================================
@@ -17919,7 +19045,7 @@ async function tkSetStatus(task, to, originEl, opts = {}) {
   }
   // 2) subtareas abiertas → confirmar (nunca completarlas automáticamente)
   if (to === "done" && !opts.subsOk) {
-    const kidsOpen = tkKidsOpen(t);
+    const kidsOpen = tkKidsOpen(task);
     if (kidsOpen.length) {
       FK.confirmDeleteCtx({
         message: t("tk2.confirmSubs"), item: kidsOpen.length + " " + t("tk2.subsPending"),
@@ -17951,6 +19077,11 @@ async function tkSetStatus(task, to, originEl, opts = {}) {
       if (!originEl) toast(t("toast.taskDone"));
     }
     if (task.recur && !task.parentId) tkSpawnNext(task); // la ocurrencia completada se queda en historial
+    // METAS v19: el avance se registra en las metas vinculadas (solo si cambia el %)
+    if (task.goalId && typeof gmLogProgress === "function") {
+      const goalAf = state.goals.find(x => x.id === task.goalId);
+      if (goalAf && gmOpen(goalAf)) gmLogProgress(goalAf, "task", task.title);
+    }
   }
   tkRefreshSurfaces();
 }
@@ -21547,7 +22678,7 @@ function openKnowledgeForm(editId, opts) {
   const knCat = document.getElementById("kn-category");
   if (knCat) knCat.value = (x && x.category) || "";
   const knGoal = document.getElementById("kn-goal");
-  if (knGoal) FK.fillGoalSelectExt(knGoal, x && x.goalId);
+  if (knGoal) FK.fillGoalSelectExt(knGoal, (x && x.goalId) || (opts && opts.goalId) || null);
   if (typeof mountEntryTypeSwitcher === "function") {
     mountEntryTypeSwitcher("overlay-knowledge", "note", !editId && consumeEntryTypeSwitcher());
   }
@@ -23102,6 +24233,9 @@ function syncQuickAddTypeUI() {
   document.getElementById("qa-today-wrap").style.display = qaType === "task" ? "block" : "none";
   document.getElementById("qa-prio-wrap").style.display =
     (qaType === "task" || qaType === "goal") ? "block" : "none";
+  // METAS v19: una tarea rápida se puede vincular a una meta existente
+  const qaGoalWrap = document.getElementById("qa-goal-wrap");
+  if (qaGoalWrap) qaGoalWrap.style.display = qaType === "task" ? "block" : "none";
   document.getElementById("qa-amount-wrap").style.display = qaType === "expense" ? "block" : "none";
   document.getElementById("qa-category-wrap").style.display = qaType === "expense" ? "block" : "none";
   document.getElementById("qa-minutes-wrap").style.display = qaType === "session" ? "block" : "none";
@@ -23163,6 +24297,8 @@ document.querySelectorAll("#qa-mood button").forEach(b => b.onclick = () => {
 
 function openQuickAdd(preferredType) {
   setQuickAddType(preferredType || getContextualQuickAddType());
+  const qaGoalSel = document.getElementById("qa-goal");
+  if (qaGoalSel) fillGoalSelect(qaGoalSel, null);
   document.getElementById("qa-input").value = "";
   document.getElementById("qa-amount").value = "";
   document.getElementById("qa-category").value = "";
@@ -23290,13 +24426,14 @@ document.getElementById("qa-save").onclick = FK.once(document.getElementById("qa
   } else if (qaType === "task") {
     // TAREAS v18: sin fecha → Bandeja (captura sin clasificar); con hoy → pendiente de hoy
     const today = document.getElementById("qa-today").checked ? todayStr() : null;
+    const qaGoalId = ((document.getElementById("qa-goal") || {}).value) || null;
     state.tasks.push(tkNorm({ id: uid(), title: v, notes: "", prio: qaPrio, date: today, time: null, due: null,
-      categoryId: "", goalId: null, habitId: null, hobbyId: null, hgoalId: null,
+      categoryId: "", goalId: qaGoalId, habitId: null, hobbyId: null, hgoalId: null,
       status: today ? "todo" : "inbox", createdAt: Date.now(), updatedAt: Date.now() }));
   } else if (qaType === "habit") {
     state.habits.push({ id: uid(), name: v, emoji: "✅", type: "check", freq: "daily", days: [], target: 1, dailyGoal: 1, min: 1, unit: "", color: "#6366f1", goalId: null, categoryId: "", desc: "", purpose: "", startDate: null, endDate: null, streaksOn: true, hobbyIds: [], status: "active", restDays: [], pauseLog: [], modules: null, scheduleLog: [{ from: null, schedule: { kind: "daily" } }], reminder: null, createdAt: Date.now() });
   } else if (qaType === "goal") {
-    state.goals.push({ id: uid(), title: v, desc: "", type: "outcome", status: "active", priority: qaPrio, date: null, createdAt: Date.now() });
+    state.goals.push(gmNorm({ id: uid(), title: v, desc: "", type: "outcome", status: "unstarted", priority: qaPrio, date: null, createdAt: Date.now() }));
   } else if (qaType === "note") {
     state.knowledge.push({ id: uid(), title: v, content: "", tags: [], url: "", createdAt: Date.now() });
   } else if (qaType === "session") {
@@ -23424,40 +24561,311 @@ const GOAL_CATEGORY_DEFAULTS = [
 ];
 function goalCategories(){ if(!Array.isArray(state.goalCategories)||!state.goalCategories.length) state.goalCategories=structuredClone(GOAL_CATEGORY_DEFAULTS); return state.goalCategories; }
 function fillGoalCategorySelect(selected){ const el=document.getElementById("g-category"); if(!el)return; el.innerHTML='<option value="">Sin categoría</option>'+goalCategories().map(c=>`<option value="${escapeHtml(c.id)}">${escapeHtml(c.icon||"🎯")} ${escapeHtml(c.name)}</option>`).join(""); el.value=selected||""; }
-function manageGoalCategories(){ const cats=goalCategories(); const action=prompt("Categorías actuales: "+cats.map(c=>c.name).join(", ")+"\nEscribe el nombre de una nueva categoría o el nombre exacto de una existente para renombrarla:"); if(!action)return; const found=cats.find(c=>c.name.toLowerCase()===action.trim().toLowerCase()); if(found){ const next=prompt("Nuevo nombre para «"+found.name+"» (escribe BORRAR para eliminarla):",found.name); if(!next)return; if(next.trim().toUpperCase()==="BORRAR"){ if(found.id==="other"){toast("La categoría Otros no se puede eliminar.");return;} state.goals.forEach(g=>{if(g.categoryId===found.id)g.categoryId="";}); state.goalCategories=cats.filter(c=>c.id!==found.id); } else { found.name=next.trim(); found.icon=prompt("Icono o emoji:",found.icon||"🎯")||found.icon; found.color=prompt("Color hexadecimal:",found.color||"#8b9cff")||found.color; } } else { const icon=prompt("Icono o emoji para «"+action.trim()+"»:","🎯")||"🎯"; const color=prompt("Color hexadecimal:","#8b9cff")||"#8b9cff"; const id="cat_"+uid(); cats.push({id,name:action.trim(),icon,color}); } saveState(); fillGoalCategorySelect(document.getElementById("g-category").value); }
-  window.openGoalForm = function(editId) {
+/* ---------- gestor de categorías (overlay, sustituye al prompt) ---------- */
+function manageGoalCategories() {
+  let ov = document.getElementById("overlay-goalcats");
+  if (!ov) {
+    ov = document.createElement("div");
+    ov.className = "overlay";
+    ov.id = "overlay-goalcats";
+    ov.setAttribute("role", "dialog");
+    ov.innerHTML = `
+      <div class="sheet tkd">
+        <div class="sheet-head">
+          <h3>🗂 <span data-gmc="title"></span></h3>
+          <button type="button" class="sheet-x" data-close aria-label="✕">✕</button>
+        </div>
+        <div id="gmc-body"></div>
+        <button class="btn full" id="gmc-add">＋ <span data-gmc="add"></span></button>
+      </div>`;
+    document.body.appendChild(ov);
+    ov.querySelector("[data-close]").onclick = () => { closeOverlay("overlay-goalcats"); renderGoals(); };
+    ov.addEventListener("click", (e) => { if (e.target === ov) { closeOverlay("overlay-goalcats"); renderGoals(); } });
+    ov.querySelector("#gmc-add").onclick = () => {
+      goalCategories().push({ id: "cat_" + uid(), name: glL("Nueva categoría", "New category"), icon: "🎯", color: "#8b9cff" });
+      saveState(); manageGoalCategories();
+    };
+  }
+  const E = escapeHtml;
+  ov.querySelector('[data-gmc="title"]').textContent = glL("Categorías de metas", "Goal categories");
+  ov.querySelector('[data-gmc="add"]').textContent = glL("Nueva categoría", "New category");
+  const body = ov.querySelector("#gmc-body");
+  body.innerHTML = goalCategories().map((c, i) => {
+    const used = state.goals.filter(g => g.categoryId === c.id).length;
+    return `
+      <div class="tkd-cat" data-i="${i}">
+        <input class="tkc-ico" value="${E(c.icon || "🎯")}" maxlength="2" aria-label="icon">
+        <input class="tkc-name" value="${E(c.name)}" aria-label="name">
+        <input class="tkc-color" type="color" value="${E(c.color || "#8b9cff")}" aria-label="color">
+        <span class="hint">${used}</span>
+        <button class="tk-act sm danger" data-del="${i}">🗑</button>
+      </div>`;
+  }).join("");
+  body.querySelectorAll(".tkd-cat").forEach(row => {
+    const c = goalCategories()[+row.dataset.i];
+    row.querySelector(".tkc-ico").onchange = (e) => { c.icon = e.target.value.slice(0, 2) || "🎯"; saveState(); };
+    row.querySelector(".tkc-name").onchange = (e) => { c.name = e.target.value.trim() || c.name; saveState(); };
+    row.querySelector(".tkc-color").onchange = (e) => { c.color = e.target.value; saveState(); };
+  });
+  body.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
+    const c = goalCategories()[+b.dataset.del];
+    FK.confirmDeleteCtx({
+      message: glL("¿Eliminar «" + c.name + "»?", "Delete “" + c.name + "”?"),
+      detail: glL("Las metas de esta categoría no se borran: quedarán sin categoría.", "Goals in this category aren't deleted: they'll just have no category."),
+      onOk: () => {
+        state.goals.forEach(g => { if (g.categoryId === c.id) g.categoryId = ""; });
+        state.goalCategories = goalCategories().filter(x => x.id !== c.id);
+        saveState(); manageGoalCategories(); renderGoals();
+      },
+    });
+  });
+  openOverlay("overlay-goalcats");
+}
+
+/* ============================================================
+   AVANCE RÁPIDO (desde el Dashboard de metas)
+   ============================================================ */
+window.gmQuickAdvance = function() {
+  const open = state.goals.filter(gmOpen);
+  if (!open.length) { toast(glL("Crea una meta primero", "Create a goal first")); return; }
+  let ov = document.getElementById("overlay-gmadvance");
+  if (!ov) {
+    ov = document.createElement("div");
+    ov.className = "overlay";
+    ov.id = "overlay-gmadvance";
+    ov.setAttribute("role", "dialog");
+    ov.innerHTML = `
+      <div class="sheet tkd">
+        <div class="sheet-head">
+          <h3>📈 <span data-gqa="title"></span></h3>
+          <button type="button" class="sheet-x" data-close aria-label="✕">✕</button>
+        </div>
+        <div class="field"><label data-gqa="goal"></label><select id="gqa-goal" class="input-fit"></select></div>
+        <div class="field"><label data-gqa="val"></label>
+          <div class="field-inline">
+            <input id="gqa-value" type="number" step="any" inputmode="decimal" style="flex:1">
+            <span class="hint" id="gqa-unit"></span>
+          </div>
+        </div>
+        <div class="field"><label data-gqa="pct"></label>
+          <div class="field-inline">
+            <input id="gqa-pct" type="range" min="0" max="100" step="5" value="0" style="flex:1">
+            <output id="gqa-pct-out">0%</output>
+          </div>
+        </div>
+        <div class="sheet-foot">
+          <button class="btn ghost" data-close>✕</button>
+          <button class="btn full" id="gqa-save"></button>
+        </div>
+      </div>`;
+    document.body.appendChild(ov);
+    ov.querySelector("[data-close]").onclick = () => closeOverlay("overlay-gmadvance");
+    ov.addEventListener("click", (e) => { if (e.target === ov) closeOverlay("overlay-gmadvance"); });
+    const pctInp = ov.querySelector("#gqa-pct");
+    pctInp.oninput = () => { ov.querySelector("#gqa-pct-out").textContent = pctInp.value + "%"; };
+    ov.querySelector("#gqa-goal").onchange = () => {
+      const g = state.goals.find(x => x.id === ov.querySelector("#gqa-goal").value);
+      const quant = g && g.progressMode === "quantified";
+      ov.querySelector("#gqa-value").closest(".field").style.display = quant ? "" : "none";
+      ov.querySelector("#gqa-pct").closest(".field").style.display = quant ? "none" : "";
+      ov.querySelector("#gqa-unit").textContent = quant ? (g.unit || "") : "";
+    };
+    ov.querySelector("#gqa-save").onclick = () => {
+      const g = state.goals.find(x => x.id === ov.querySelector("#gqa-goal").value);
+      if (!g) return;
+      if (g.progressMode === "quantified") {
+        const v = ov.querySelector("#gqa-value").value;
+        if (v !== "") { gmSetValue(g, +v); toast(t("toast.saved")); }
+      } else {
+        gmSetProgress(g, +ov.querySelector("#gqa-pct").value || 0);
+        toast(t("toast.saved"));
+      }
+      closeOverlay("overlay-gmadvance");
+      renderGoals();
+    };
+  }
+  const E = escapeHtml;
+  ov.querySelector('[data-gqa="title"]').textContent = t("gm2.quickAdvance");
+  ov.querySelector('[data-gqa="goal"]').textContent = glL("Meta", "Goal");
+  ov.querySelector('[data-gqa="val"]').textContent = t("gm2.f.currentV");
+  ov.querySelector('[data-gqa="pct"]').textContent = t("gm2.d.setPct");
+  ov.querySelector("#gqa-save").textContent = t("common.save");
+  const sel = ov.querySelector("#gqa-goal");
+  sel.innerHTML = open.map(g => `<option value="${g.id}">${gmTypeIcon(g.type)} ${E(g.title)}</option>`).join("");
+  sel.value = sel.options[0] ? sel.options[0].value : "";
+  sel.onchange();
+  openOverlay("overlay-gmadvance");
+};
+
+/* ============================================================
+   ESTADÍSTICAS DE METAS (datos reales)
+   ============================================================ */
+let gmStatsRange = 30;
+window.openGoalStats = function() {
+  let ov = document.getElementById("overlay-goalstats");
+  if (!ov) {
+    ov = document.createElement("div");
+    ov.className = "overlay";
+    ov.id = "overlay-goalstats";
+    ov.setAttribute("role", "dialog");
+    ov.innerHTML = `
+      <div class="sheet tkd">
+        <div class="sheet-head">
+          <h3>📊 <span data-gms="title"></span></h3>
+          <button type="button" class="sheet-x" data-close aria-label="✕">✕</button>
+        </div>
+        <div class="tkd-acts" data-gms="ranges"></div>
+        <div id="gms-body"></div>
+      </div>`;
+    document.body.appendChild(ov);
+    ov.querySelector("[data-close]").onclick = () => closeOverlay("overlay-goalstats");
+    ov.addEventListener("click", (e) => { if (e.target === ov) closeOverlay("overlay-goalstats"); });
+  }
+  const E = escapeHtml;
+  const today = todayStr();
+  const from = tkShiftIso(today, -(gmStatsRange - 1));
+  const inR = (iso) => iso && iso >= from && iso <= today;
+  const tsOf = (x) => x ? new Date(x).toISOString().slice(0, 10) : "";
+  const all = state.goals.map(gmNorm);
+  ov.querySelector('[data-gms="title"]').textContent = t("gm2.st.title");
+  ov.querySelector('[data-gms="ranges"]').innerHTML = [7, 30, 90, 365].map(r =>
+    `<button class="tk-toolbtn${gmStatsRange === r ? " on" : ""}" data-gmsr="${r}">${r}d</button>`).join("");
+  ov.querySelectorAll("[data-gmsr]").forEach(b => b.onclick = () => { gmStatsRange = +b.dataset.gmsr; window.openGoalStats(); });
+  const body = ov.querySelector("#gms-body");
+  const completedIn = all.filter(g => g.status === "completed" && inR(tsOf(g.completedAt)));
+  const msDone = all.flatMap(g => (g.milestones || []).filter(m => m.done && inR(tsOf(m.doneAt))).map(m => ({ g, m })));
+  const advances = all.flatMap(g => (g.history || []).filter(h => inR(tsOf(h.ts))));
+  const timeTotal = all.filter(gmOpen).concat(completedIn).reduce((s, g) => s + gmTimeSpent(g), 0);
+  const stale = all.filter(gmStale);
+  const byCat = goalCategories().map(c => ({ c, n: all.filter(g => g.categoryId === c.id).length }))
+    .concat([{ c: { name: glL("Sin categoría", "No category"), icon: "🚫", color: "var(--text-mute)" }, n: all.filter(g => !g.categoryId).length }])
+    .filter(x => x.n > 0).sort((a, b) => b.n - a.n);
+  const maxCat = Math.max(1, ...byCat.map(x => x.n));
+  const quant = all.filter(g => g.progressMode === "quantified" && g.targetValue != null);
+  body.innerHTML = `
+    <div class="tkd-kpis">
+      <div><label>${E(t("gm2.nActive"))}</label><b>${all.filter(g => g.status === "active").length}</b></div>
+      <div><label>${E(t("gm2.st.completedIn"))}</label><b>${completedIn.length}</b></div>
+      <div><label>${E(t("gm2.st.milestonesDone"))}</label><b>${msDone.length}</b></div>
+      <div><label>${E(t("gm2.st.advances"))}</label><b>${advances.length}</b></div>
+      <div><label>${E(t("gm2.st.time"))}</label><b>${E(tkFmtDur(timeTotal))}</b></div>
+      <div><label>${E(t("gm2.st.stale"))}</label><b>${stale.length}</b></div>
+    </div>
+    <div class="tkd-sec">${E(t("gm2.st.byCat"))}</div>
+    ${byCat.map(x => `
+      <div class="tkd-hbar">
+        <span class="lbl">${E(x.c.icon || "🎯")} ${E(x.c.name)}</span>
+        <div class="trk"><span style="width:${Math.round(100 * x.n / maxCat)}%;background:${x.c.color}"></span></div>
+        <b>${x.n}</b>
+      </div>`).join("") || `<div class="hint">${E(t("gm2.st.noData"))}</div>`}
+    ${quant.length ? `
+    <div class="tkd-sec">${E(t("gm2.st.quant"))}</div>
+    ${quant.map(g => {
+      const pct = gmQuantPct(g);
+      return `<div class="tkd-hbar">
+        <span class="lbl">${E(g.title.slice(0, 20))}</span>
+        <div class="trk"><span style="width:${Math.min(100, Math.max(0, pct))}%;background:var(--success)"></span></div>
+        <b>${E((+g.currentValue || 0) + (g.unit ? " " + g.unit : ""))} / ${E(g.targetValue)}</b>
+      </div>`;
+    }).join("")}` : ""}
+    ${stale.length ? `<div class="tkd-sec">${E(t("gm2.st.stale"))}</div>${stale.map(g => `<div class="tkd-log"><span>💤 ${E(g.title)}</span></div>`).join("")}` : ""}`;
+  openOverlay("overlay-goalstats");
+};
+  /* ============================================================
+   METAS v19 · Formulario adaptativo + hitos + categorías (overlay)
+   ============================================================ */
+let gMilestones = [];   // borrador de hitos {id?, title, date, weight}
+let gHobbySel = [];     // ids de hobbies relacionados
+
+function gRenderTypeBoxes() {
+  const box = (id, show) => { const el = document.getElementById(id); if (el) el.hidden = !show; };
+  box("g-quant-box", gType === "quantified");
+  box("g-outcome-box", gType === "outcome");
+  box("g-ms-box", gType === "milestones");
+}
+function gRenderMilestones() {
+  const host = document.getElementById("g-milestones");
+  if (!host) return;
+  host.innerHTML = gMilestones.map((m, i) => `
+    <div class="gm-ms-edit">
+      <input class="gm-ms-t" data-i="${i}" value="${escapeHtml(m.title || "")}" placeholder="${escapeHtml(t("gm2.f.msPh"))}" aria-label="Hito">
+      <input class="gm-ms-d" data-i="${i}" type="date" value="${m.date || ""}" aria-label="Fecha">
+      <input class="gm-ms-w" data-i="${i}" type="number" min="1" step="1" value="${m.weight || 1}" title="${escapeHtml(t("gm2.f.weight"))}" aria-label="Peso">
+      <button type="button" class="tk-rem-x" data-i="${i}" aria-label="✕">✕</button>
+    </div>`).join("") || `<span class="hint" style="font-size:.74rem;color:var(--text-mute)">—</span>`;
+  host.querySelectorAll(".gm-ms-t").forEach(inp => inp.onchange = () => { gMilestones[+inp.dataset.i].title = inp.value.trim(); });
+  host.querySelectorAll(".gm-ms-d").forEach(inp => inp.onchange = () => { gMilestones[+inp.dataset.i].date = inp.value || null; });
+  host.querySelectorAll(".gm-ms-w").forEach(inp => inp.onchange = () => { gMilestones[+inp.dataset.i].weight = Math.max(1, +inp.value || 1); });
+  host.querySelectorAll(".tk-rem-x").forEach(b => b.onclick = () => { gMilestones.splice(+b.dataset.i, 1); gRenderMilestones(); });
+}
+function gRenderHobbies() {
+  const host = document.getElementById("g-hobbies");
+  if (!host) return;
+  const hs = (state.hobbies || []).filter(h => h.status !== "archived");
+  host.innerHTML = hs.length ? hs.map(h =>
+    `<button type="button" class="tk-chip${gHobbySel.includes(h.id) ? " on" : ""}" data-h="${h.id}">${gHobbySel.includes(h.id) ? "🔗 " : ""}${escapeHtml((h.icon || "⭐") + " " + h.name)}</button>`
+  ).join("") : `<span class="hint" style="font-size:.74rem;color:var(--text-mute)">—</span>`;
+  host.querySelectorAll("[data-h]").forEach(b => b.onclick = () => {
+    const id = b.dataset.h;
+    gHobbySel = gHobbySel.includes(id) ? gHobbySel.filter(x => x !== id) : gHobbySel.concat([id]);
+    gRenderHobbies();
+  });
+}
+
+window.openGoalForm = function(editId, opts) {
   editingId = editId || null;
+  opts = opts || {};
   const g = editId ? state.goals.find(x => x.id === editId) : null;
+  if (g) gmNorm(g);
   const gfTitle = document.getElementById("goal-form-title");
   if (gfTitle) gfTitle.textContent = g ? t("goalform.titleEdit") : t("goalform.titleNew");
-  document.getElementById("g-title").value = g ? g.title : "";
+  document.getElementById("g-title").value = g ? g.title : (opts.title || "");
   document.getElementById("g-desc").value = g ? (g.desc || "") : "";
   document.getElementById("g-date").value = g && g.date ? g.date : "";
-  const startEl=document.getElementById("g-start-date"); if(startEl) startEl.value=g?.startDate||"";
-  const reminderEl=document.getElementById("g-reminder"); if(reminderEl) reminderEl.value=g?.reminderDays||"";
-  fillGoalCategorySelect(g?.categoryId||"");
-  gPrio = g ? g.priority : 2;
+  document.getElementById("g-purpose").value = g ? (g.purpose || "") : "";
+  document.getElementById("g-icon").value = g ? (g.icon || "") : "";
+  document.getElementById("g-criteria").value = g ? (g.resultCriteria || "") : "";
+  fillGoalCategorySelect((g && g.categoryId) || opts.categoryId || "");
+  gPrio = g ? g.priority : 3;
   gType = g ? g.type : "outcome";
   document.querySelectorAll("#g-prio button").forEach(b => b.classList.toggle("active", parseInt(b.dataset.v) === gPrio));
   document.querySelectorAll("#g-type button").forEach(b => b.classList.toggle("active", b.dataset.v === gType));
-  // Estado (nuevo en 2.0; los estados existentes se conservan)
+  gRenderTypeBoxes();
+  // valores cuantificables
+  document.getElementById("g-initial").value = g && g.initialValue != null ? g.initialValue : "";
+  document.getElementById("g-targetv").value = g && g.targetValue != null ? g.targetValue : "";
+  document.getElementById("g-currentv").value = g && g.currentValue != null ? g.currentValue : "";
+  document.getElementById("g-unit").value = g ? (g.unit || "") : "";
+  // hitos (borrador: se conservan done/doneAt al guardar por id)
+  gMilestones = g ? (g.milestones || []).map(m => ({ id: m.id, title: m.title, date: m.date, weight: m.weight })) : [];
+  gRenderMilestones();
+  // hobbies + etiquetas
+  gHobbySel = g ? (g.hobbyIds || []).slice() : [];
+  gRenderHobbies();
+  document.getElementById("g-tags").value = g && g.tags ? g.tags.join(", ") : "";
+  const dl = document.getElementById("g-tags-dl");
+  if (dl) dl.innerHTML = [...new Set(state.goals.flatMap(x => x.tags || []))].map(tg => `<option value="${escapeHtml(tg)}"></option>`).join("");
+  // estado / fechas / recordatorio
   const gStatus = document.getElementById("g-status");
-  if (gStatus) gStatus.value = g ? (g.status || "active") : "active";
-  // Modo de progreso: manual si la meta ya tiene manualProgress
+  gStatus.value = g ? g.status : "unstarted";
+  document.getElementById("g-start-date").value = (g && g.startDate) || "";
+  document.getElementById("g-reminder").value = (g && g.reminderDays) ? String(g.reminderDays) : "";
+  // progreso
   const pMode = document.getElementById("g-progress-mode");
-  const pManual = document.getElementById("g-progress-manual");
-  const pOut = document.getElementById("g-progress-out");
   const manualVal = g && typeof g.manualProgress === "number" ? g.manualProgress : 0;
-  if (pMode) pMode.value = g && ["manual","hybrid"].includes(g.progressMode) ? g.progressMode : "auto";
-  if (pManual) pManual.value = manualVal;
-  if (pOut) pOut.textContent = manualVal + "%";
-  const pWrap = document.getElementById("g-progress-manual-wrap");
-  if (pWrap) pWrap.style.display = (g && ["manual","hybrid"].includes(g.progressMode)) ? "block" : "none";
-  document.getElementById("g-save").textContent = g ? t("common.save") : t("goals.add");
+  pMode.value = g ? g.progressMode : "auto";
+  document.getElementById("g-progress-manual").value = manualVal;
+  document.getElementById("g-progress-out").textContent = manualVal + "%";
+  document.getElementById("g-progress-manual-wrap").style.display = ["manual", "hybrid"].includes(pMode.value) ? "block" : "none";
+  // prioritaria / enfoque
+  document.getElementById("g-pin").checked = !!(g && g.isPinned);
+  document.getElementById("g-focus").checked = !!(g && g.focus);
+  // vínculos (Forms 2.0)
   gLinkTasks = g ? state.tasks.filter(x => x.goalId === g.id).map(x => x.id) : [];
   gLinkHabits = g ? state.habits.filter(h => h.goalId === g.id).map(h => h.id) : [];
   gLinkSessions = g ? state.learnings.filter(l => l.goalId === g.id).map(l => l.id) : [];
   renderGoalLinkUI();
+  document.getElementById("g-save").textContent = g ? t("common.save") : t("goals.add");
   mountEntryTypeSwitcher("overlay-goal", "goal", !editId && consumeEntryTypeSwitcher());
   FK.registerGuard("overlay-goal", () => goalFormSnapshot());
   FK.armGuard("overlay-goal");
@@ -23465,6 +24873,8 @@ function manageGoalCategories(){ const cats=goalCategories(); const action=promp
   openOverlay("overlay-goal");
   setTimeout(() => document.getElementById("g-title").focus(), 100);
 };
+
+
 function goalFormSnapshot() {
   return {
     title: document.getElementById("g-title").value,
@@ -23476,6 +24886,8 @@ function goalFormSnapshot() {
 }
 document.getElementById("btn-add-goal").onclick = () => window.openGoalForm();
 const gCatManage=document.getElementById("g-category-manage"); if(gCatManage) gCatManage.onclick=manageGoalCategories;
+const gAddMs = document.getElementById("g-add-ms");
+if (gAddMs) gAddMs.onclick = () => { gMilestones.push({ id: null, title: "", date: null, weight: 1 }); gRenderMilestones(); };
 document.querySelectorAll("#g-prio button").forEach(b => b.onclick = () => {
   document.querySelectorAll("#g-prio button").forEach(x => x.classList.remove("active"));
   b.classList.add("active"); gPrio = parseInt(b.dataset.v);
@@ -23483,6 +24895,13 @@ document.querySelectorAll("#g-prio button").forEach(b => b.onclick = () => {
 document.querySelectorAll("#g-type button").forEach(b => b.onclick = () => {
   document.querySelectorAll("#g-type button").forEach(x => x.classList.remove("active"));
   b.classList.add("active"); gType = b.dataset.v;
+  gRenderTypeBoxes();
+  // METAS v19: el tipo sugiere su modo de progreso natural
+  const suggest = { quantified: "quantified", milestones: "milestones" }[gType];
+  if (suggest) {
+    const pm = document.getElementById("g-progress-mode");
+    if (pm) { pm.value = suggest; pm.dispatchEvent(new Event("change")); }
+  }
 });
 const gPMode = document.getElementById("g-progress-mode");
 if (gPMode) gPMode.onchange = () => {
@@ -23521,42 +24940,83 @@ if (gLinksBox && !gLinksBox.dataset.glBound) {
     renderGoalLinkUI();
   });
 }
-document.getElementById("g-save").onclick = FK.once(document.getElementById("g-save"), () => {
-  // Validación inline: solo el título es obligatorio (vínculos opcionales en 2.0)
-  const titleRec = FK.field("g-title", { test: v => !v ? (glL("Escribe el título de la meta", "Write the goal's title")) : null });
+/* ---------- guardado ---------- */
+document.getElementById("g-save").onclick = FK.once(document.getElementById("g-save"), async () => {
+  const titleRec = FK.field("g-title", { test: v => !v ? glL("Escribe el título de la meta", "Write the goal's title") : null });
   if (!FK.validate(titleRec)) return;
   const title = document.getElementById("g-title").value.trim();
   const desc = document.getElementById("g-desc").value.trim();
   const dateVal = document.getElementById("g-date").value || null;
-  const startDate = document.getElementById("g-start-date")?.value || null;
-  const categoryId = document.getElementById("g-category")?.value || null;
-  const reminderDays = parseInt(document.getElementById("g-reminder")?.value,10) || null;
-  const gStatus = (document.getElementById("g-status") || {}).value || "active";
+  const startDate = (document.getElementById("g-start-date") || {}).value || null;
+  const categoryId = (document.getElementById("g-category") || {}).value || null;
+  const reminderDays = parseInt((document.getElementById("g-reminder") || {}).value, 10) || null;
+  const gStatus = (document.getElementById("g-status") || {}).value || "unstarted";
   const pMode = (document.getElementById("g-progress-mode") || {}).value || "auto";
   const pManual = parseInt((document.getElementById("g-progress-manual") || {}).value) || 0;
+  const purpose = (document.getElementById("g-purpose") || {}).value.trim();
+  const icon = ((document.getElementById("g-icon") || {}).value || "").trim();
+  const criteria = (document.getElementById("g-criteria") || {}).value.trim();
+  const unit = ((document.getElementById("g-unit") || {}).value || "").trim();
+  const initialV = (document.getElementById("g-initial") || {}).value;
+  const targetV = (document.getElementById("g-targetv") || {}).value;
+  const currentV = (document.getElementById("g-currentv") || {}).value;
+  const tags = ((document.getElementById("g-tags") || {}).value || "").split(",").map(s => s.trim()).filter(Boolean);
+  const isPinned = !!(document.getElementById("g-pin") || {}).checked;
+  const focus = !!(document.getElementById("g-focus") || {}).checked;
   let goalId = editingId;
+
+  const patch = {
+    title, desc, type: gType, priority: gPrio, date: dateVal, startDate, categoryId, reminderDays,
+    status: gStatus, progressMode: pMode, purpose, icon, resultCriteria: criteria, unit,
+    initialValue: initialV === "" ? null : +initialV,
+    targetValue: targetV === "" ? null : +targetV,
+    currentValue: currentV === "" ? null : +currentV,
+    manualProgress: ["manual", "hybrid"].includes(pMode) ? pManual : null,
+    progressAdjustment: 0,
+    tags, hobbyIds: gHobbySel.slice(), isPinned, focus, updatedAt: Date.now(),
+  };
+  if (gType !== "outcome") delete patch.resultCriteria;
+  if (gType !== "quantified") { patch.initialValue = null; patch.targetValue = null; patch.currentValue = null; patch.unit = ""; }
+  if (patch.progressMode === "auto" && gType === "quantified" && patch.targetValue != null) patch.progressMode = "quantified";
+  if (patch.progressMode === "auto" && gType === "milestones" && gMilestones.some(m => (m.title || "").trim())) patch.progressMode = "milestones";
+
   if (editingId) {
     const g = state.goals.find(x => x.id === editingId);
     if (g) {
-      g.title = title; g.desc = desc;
-      g.type = gType; g.priority = gPrio; g.date = dateVal;
-      // Campos 2.0 (siempre asignados; en metas viejas se añaden sin perder datos)
-      g.status = gStatus;
-      g.progressMode = pMode;
-      g.manualProgress = ["manual","hybrid"].includes(pMode) ? pManual : null;
-      g.progressAdjustment = pMode === "hybrid" ? pManual - goalProgress(Object.assign({},g,{progressMode:"auto"})) : 0;
-      g.startDate = startDate; g.categoryId = categoryId;
-      g.reminderDays = reminderDays;
+      const prevStatus = g.status;
+      const prevPct = gmProgress(g);
+      Object.assign(g, patch);
+      gmNorm(g);
+      // hitos: preservar done/doneAt/nota de los existentes por id
+      g.milestones = gMilestones.filter(m => (m.title || "").trim()).map(m => {
+        const old = m.id ? (g.milestones.find(x => x.id === m.id) || {}) : {};
+        return { id: m.id || uid(), title: m.title.trim(), desc: old.desc || "", date: m.date || null,
+          weight: Math.max(1, +m.weight || 1), done: !!old.done, doneAt: old.doneAt || null, note: old.note || "", taskIds: old.taskIds || [] };
+      });
+      if (pMode === "hybrid") g.progressAdjustment = pManual - gmProgress(Object.assign({}, g, { progressMode: "auto" }));
+      g.updatedAt = Date.now();
+      if (prevStatus !== g.status) gmHistStatus(g, prevStatus, g.status, "form");
+      gmLogProgress(g, "manual", "edit");
+      if (prevStatus === "completed" && g.status !== "completed") g.completedAt = null;
+      if (g.status === "completed" && !g.completedAt) g.completedAt = Date.now();
+      // completar desde el formulario también otorga el XP (dedupe por entidad: una sola vez)
+      if (prevStatus !== "completed" && g.status === "completed" && state.gameSettings.gameEnabled) {
+        const r = emitGameEvent("GOAL_COMPLETED", { entityId: g.id });
+        await presentRewards(r, null);
+      }
     }
     toast(t("toast.saved"));
   } else {
     goalId = uid();
-    state.goals.push({ id: goalId, title, desc,
-      type: gType, status: gStatus, priority: gPrio, date: dateVal,
-      progressMode: pMode,
-      manualProgress: ["manual","hybrid"].includes(pMode) ? pManual : null,
-      progressAdjustment: 0, startDate, categoryId, reminderDays,
-      createdAt: Date.now() });
+    const g = gmNorm(Object.assign({ id: goalId, createdAt: Date.now(), startedAt: startDate ? new Date(startDate + "T00:00:00").getTime() : null, milestones: [] }, patch));
+    g.milestones = gMilestones.filter(m => (m.title || "").trim()).map(m => ({
+      id: uid(), title: m.title.trim(), desc: "", date: m.date || null, weight: Math.max(1, +m.weight || 1),
+      done: false, doneAt: null, note: "", taskIds: [],
+    }));
+    if (g.status === "active" && !g.startedAt) g.startedAt = Date.now();
+    if (g.status === "completed") g.completedAt = Date.now();
+    state.goals.push(g);
+    gmLogProgress(g, "manual", "create");
     toast(t("toast.added"));
   }
   applyGoalResourceLinks(goalId);
@@ -23650,7 +25110,7 @@ function renderHabitHobbyChips() {
   });
 }
 
-window.openHabitForm = function(editId) {
+window.openHabitForm = function(editId, opts) {
   editingId = editId || null;
   const h = editId ? state.habits.find(x => x.id === editId) : null;
   h2Norm(h || {});
@@ -23690,7 +25150,7 @@ window.openHabitForm = function(editId) {
   hHobbies = new Set((h && h.hobbyIds) || []);
   renderHabitHobbyChips();
   document.getElementById("h-reminder").value = h && h.reminder ? h.reminder : "";
-  fillGoalSelect(document.getElementById("h-goal"), h && h.goalId);
+  fillGoalSelect(document.getElementById("h-goal"), (h && h.goalId) || (opts && opts.goalId) || null);
   document.getElementById("h-save").textContent = h ? t("common.save") : t("habits.add");
   mountEntryTypeSwitcher("overlay-habit", "habit", !editId && consumeEntryTypeSwitcher());
   FK.registerGuard("overlay-habit", () => habitFormSnapshot());
@@ -24232,7 +25692,7 @@ function openLearningForm(editId, opts) {
   if (lDate) lDate.value = l && l.date ? l.date : todayStr();
   lFocusLevel = l && typeof l.focusLevel === "number" ? l.focusLevel : 3;
   document.querySelectorAll("#l-focus button").forEach(b => b.classList.toggle("active", parseInt(b.dataset.v) === lFocusLevel));
-  fillGoalSelect(document.getElementById("l-goal"), l && l.goalId);
+  fillGoalSelect(document.getElementById("l-goal"), (l && l.goalId) || (opts && opts.goalId) || null);
   document.getElementById("l-save").textContent = l ? t("common.save") : t("learning.add");
   const lTimerBtn = document.getElementById("l-start-timer");
   if (lTimerBtn) lTimerBtn.style.display = "none"; // sección Concentración retirada
@@ -27222,11 +28682,11 @@ const PanelService = (function () {
   const DASH_KEY = "lifeos.dash.v1";
   const DASH_DEFAULTS = {
     v: 1,
-    order: ["today", "tasks", "agenda", "habits", "inbox", "progress", "focus"],
+    order: ["today", "tasks", "metas", "agenda", "habits", "inbox", "progress", "focus"],
     pinned: ["today"],
     locked: [],
     hidden: [],
-    sizes: { today: "expanded", tasks: "compact", agenda: "medium", habits: "medium", inbox: "medium", progress: "compact", focus: "medium" },
+    sizes: { today: "expanded", tasks: "compact", metas: "compact", agenda: "medium", habits: "medium", inbox: "medium", progress: "compact", focus: "medium" },
     smart: true,
     dismissed: {},
     cfg: {},
@@ -27237,7 +28697,17 @@ const PanelService = (function () {
       const raw = localStorage.getItem(DASH_KEY);
       if (raw) {
         const p = JSON.parse(raw);
-        if (p && p.v === 1) return Object.assign(structuredClone(DASH_DEFAULTS), p);
+        if (p && p.v === 1) {
+          const merged = Object.assign(structuredClone(DASH_DEFAULTS), p);
+          // METAS v19: el widget de metas se añade UNA sola vez a los layouts
+          // existentes (salvo si el usuario lo ocultó explícitamente)
+          if (Array.isArray(merged.order) && !merged.order.includes("metas") && !(merged.hidden || []).includes("metas")) {
+            merged.order.push("metas");
+            merged.sizes = merged.sizes || {};
+            if (!merged.sizes.metas) merged.sizes.metas = "compact";
+          }
+          return merged;
+        }
       }
     } catch (e) { console.warn("[Dash] preferencias ilegibles, se restauran valores por defecto"); }
     return structuredClone(DASH_DEFAULTS);
@@ -27384,6 +28854,47 @@ const PanelService = (function () {
     body.querySelectorAll(".dwg-row[data-tid]").forEach(el => el.addEventListener("click", () => {
       if (el.dataset.nav === "tasks" && window.openTaskDetail) openTaskDetail(el.dataset.tid);
     }));
+  }
+
+  /* ============================================================
+     WIDGET · METAS (v19): prioritarias, progreso y próximos hitos.
+     ============================================================ */
+  function wMetas(body, size, cfg) {
+    const E = escapeHtml;
+    const today = todayStr();
+    const all = state.goals.map(gmNorm);
+    const open = all.filter(gmOpen);
+    const actives = open.filter(g => g.status !== "paused");
+    const pinned = open.filter(g => g.isPinned);
+    const dueSoon = open.filter(g => gmDueSoon(g, today));
+    const avg = actives.length ? Math.round(actives.reduce((s, g) => s + gmProgress(g), 0) / actives.length) : 0;
+    const top = pinned.concat(actives.filter(g => !g.isPinned)).sort((a, b) => (a.priority || 3) - (b.priority || 3)).slice(0, size === "compact" ? 3 : 5);
+    const nextMs = [];
+    open.forEach(g => { const m = gmNextMilestone(g); if (m) nextMs.push({ g, m }); });
+    nextMs.sort((a, b) => (a.m.date || "9999-12-31").localeCompare(b.m.date || "9999-12-31"));
+    body.innerHTML = `
+      <div class="wtk-head">
+        <div class="wtk-count"><b>${actives.length}</b><span>${E(glL("metas activas", "active goals"))}</span></div>
+        <div class="wtk-prog"><div class="wtk-bar"><span style="width:${avg}%"></span></div><span class="hint">${avg}%</span></div>
+        <button class="tk-toolbtn" data-wgg="new" title="${E(t("gm2.new"))}">＋</button>
+      </div>
+      ${dueSoon.length ? `<div class="wtk-warn">⏳ ${dueSoon.length} ${E(glL("próximas a vencer", "due soon"))}</div>` : ""}
+      <div class="wtk-list">
+        ${top.map(g => {
+          const pct = gmProgress(g);
+          const nm = gmNextMilestone(g);
+          return `
+          <div class="wtk-row" data-wggd="${E(g.id)}" style="--tka:${gmPrio(g.priority).color}">
+            <span class="gm-lring" style="--p:${pct}">${pct}%</span>
+            <span class="wtk-t">${E(g.title)}</span>
+            ${g.isPinned ? `<span class="gg-tag gold">⭐</span>` : ""}
+            ${nm ? `<span class="hint">🚩 ${E(nm.title.slice(0, 14))}</span>` : ""}
+          </div>`;
+        }).join("") || `<div class="dwg-empty"><span class="emoji">🎯</span>${E(glL("Sin metas activas", "No active goals"))}</div>`}
+      </div>
+      ${size !== "compact" && nextMs.length ? `<div class="dwg-more" style="justify-content:flex-start;gap:6px;flex-wrap:wrap">${nextMs.slice(0, 3).map(({ g, m }) => `<span class="gg-tag">🚩 ${E(m.title.slice(0, 18))} · ${E(g.title.slice(0, 12))}</span>`).join("")}</div>` : ""}`;
+    body.querySelector('[data-wgg="new"]').onclick = () => window.openGoalForm();
+    body.querySelectorAll("[data-wggd]").forEach(r => r.onclick = () => openGoalDetail(r.dataset.wggd));
   }
 
   /* ============================================================
@@ -28062,6 +29573,13 @@ const PanelService = (function () {
       },
       config: (c) => [{ type: "select", key: "days", label: t("dwg.cfgDays"), options: [3, 7, 14, 21], value: c.days }],
       render: wAgenda,
+    },
+    {
+      id: "metas", kind: "main", icon: "🎯", nameKey: "goals.title", descKey: "gm2.sub",
+      sizes: ["compact", "medium", "expanded"], defSize: "compact", defCfg: {},
+      badge: () => { const n = state.goals.filter(g => g.status === "active").length; return n ? String(n) : ""; },
+      config: () => [],
+      render: wMetas,
     },
     {
       id: "tasks", kind: "main", icon: "✦", nameKey: "tasks.title", descKey: "tasks2.sub",
